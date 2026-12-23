@@ -15,3 +15,6 @@
 - Screen: 2.8" ILI9341 SPI (no touch). Fixes: VCC to 5 V; CS/SDO wires were swapped. fbtft orientation unusable -> own user-space driver renderer/tft_spi.py (MADCTL 0x60, 240x320 window, 62.5 MHz, 48.9 fps raw). Camera viewport ~31 fps. AR on TFT: 24.6 -> 35.6 fps (GPU->panel path, display process, own CPU core). Checkpoint 3b written.
 - Camera turned 90 cw (viewport + AR, poses turned too). OSD with fps/temp/CPU/GPU/clock/throttle. Viewport 23 -> 35 fps (display process). AR 38 fps.
 - Boot: cron @reboot -> scripts/display_start.sh (viewport, auto-restart). Fixed orphaned display process (pipe end inherited by fork).
+
+## 2026-12-23
+- Steps 4-5 written (not yet run on the Pi): narration player on the 3.5 mm headphone jack (own process, audio clock), guide state machine, exhibit packages + 3 sample exhibits (markers 2/3/4, OBJ + TTS narration), exhibit models in the renderer, `renderer/guide_tft.py`, GPIO buttons, web authoring tool (port 8090). 14 unit tests pass on a PC. Details and the measurements still to do: `docs/WP3_GUIDE.md`.

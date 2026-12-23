@@ -26,22 +26,32 @@ ar-museum-guide/
 ├── docs/
 │   ├── PLAN.md          step-by-step plan with a checkpoint after each step
 │   ├── RESEARCH.md      technical notes (ArUco, pose, OpenGL ES, audio sync)
-│   └── LOG.md           what was done on the Pi, by date
-├── scripts/
-│   └── 00_check_env.sh  read-only check of the Pi (OS, camera, Python, GPU, audio)
-├── markers/             generated marker images for printing
-├── calib/               camera calibration images and result (camera.yaml)
+│   ├── LOG.md           what was done on the Pi, by date
+│   ├── CHECKPOINT_*.md  results of each step
+│   └── WP3_GUIDE.md     narration, headphones, buttons, content packages, authoring tool
+├── scripts/             Pi checks, install, display start/stop at boot
+├── calib/               camera calibration (camera.yaml) + marker sheet helpers
 ├── tracker/             WP1: detection + pose
-├── renderer/            WP2: OpenGL ES overlay
-├── narration/           WP3: AAC player + sync
-├── authoring/           WP3: content authoring tool
-└── content/             exhibit packages (manifest.json, model, narration.aac, cues)
+├── renderer/            WP2: OpenGL ES overlay, TFT driver, guide_tft.py (the full guide)
+├── narration/           WP3: AAC player on the 3.5 mm jack, guide state machine
+├── ui/                  GPIO push buttons
+├── authoring/           WP3: package format, web authoring tool, text-to-speech narration
+├── content/             exhibit packages (manifest.json, model.obj, narration.aac)
+└── tests/               test images + unit tests (python -m unittest discover -s tests)
 ```
 
-Only the docs and the check script exist so far. Code is added step by step, after each step is reviewed (see docs/PLAN.md).
+Done and measured on the Pi: steps 0-3 (tracking, 3D overlay, TFT). Steps 4-5 (narration, packages,
+authoring tool, buttons) are written and unit-tested off the Pi, and still need to be measured on the device
+(see docs/WP3_GUIDE.md).
+
+## Quick start (on the Pi)
+- Full guide: `scripts/display_stop.sh; python3 renderer/guide_tft.py`. Point it at markers 2, 3 or 4, and
+  listen with wired headphones on the 3.5 mm jack.
+- Headphone test: `python3 narration/audio_out.py`
+- Authoring tool: `python3 authoring/server.py`, then open `http://pi4.local:8090/`
 
 ## Screen at boot
 - At boot, cron (`@reboot`, user `pi`, no sudo) runs `scripts/display_start.sh`, which starts the **camera viewport** on the TFT and restarts it if it ever exits. Log: `logs/display.log`.
-- Show the AR view instead: `scripts/display_stop.sh; APP=ar_tft setsid nohup scripts/display_start.sh >/dev/null 2>&1 &`
+- Show the AR view instead: `scripts/display_stop.sh; APP=ar_tft setsid nohup scripts/display_start.sh >/dev/null 2>&1 &` (or `APP=guide_tft` for the full guide)
 - **Before running any other camera/screen script, stop it:** `scripts/display_stop.sh` (two programs cannot share the camera and the SPI screen).
 - Remove the boot start: `crontab -l | grep -v display_start.sh | crontab -`

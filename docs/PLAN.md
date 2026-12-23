@@ -30,6 +30,8 @@ Where we are (from the Week 1 and Week 3 reports): OS installed, camera connecte
 - Display question to settle first (see "Open questions").
 - **Checkpoint 3:** cube locked to the marker, FPS with detection + rendering together.
 
+> Status 2026-12-23: steps 4 and 5 are written (see `docs/WP3_GUIDE.md`) and still need their checkpoints measured on the Pi.
+
 ## Step 4: Narration player + sync (WP3, part 1)
 - Decode AAC (FFmpeg/PyAV or GStreamer), play via ALSA/PipeWire.
 - The audio clock is the master clock: animation and on-screen captions follow cue times from the narration.

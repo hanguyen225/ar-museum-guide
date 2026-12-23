@@ -38,13 +38,13 @@ Preliminary grading rubric: Innovation & Creativity 15 %, Technical Depth 20 %, 
 | Pi set-up, camera, libraries | **Done** |
 | WP1 marker detection | **Done**, measured |
 | WP1 pose estimation + smoothing | **Done**, measured (camera model is a datasheet estimate; real calibration code ready but not run) |
-| WP2 OpenGL ES 3D overlay | **Done** with placeholder content (box outline + spinning pin); real 3D models not yet |
+| WP2 OpenGL ES 3D overlay | **Done**; exhibit OBJ models + cue-driven animation **written, not yet run on the Pi** |
 | Screen (2.8" SPI TFT) | **Done**: own driver, 35–38 fps AR on the screen |
 | Camera viewport + on-screen stats | **Done** |
 | Boot behaviour (viewport starts at power-on) | **Done** |
-| WP3 narration player + audio sync | **Not started** (next step, step 4) |
-| WP3 content packages + authoring tool | **Not started** (step 5) |
-| Buttons (instead of touch) | **Not started** |
+| WP3 narration player + audio sync | **Code written** (3.5 mm jack, audio clock, state machine; logic unit-tested), not yet measured on the Pi (docs/WP3_GUIDE.md) |
+| WP3 content packages + authoring tool | **Code written**: package format, 3 sample exhibits, web authoring tool (API tested on a PC) |
+| Buttons (instead of touch) | **Code written** (4 GPIO buttons), not yet wired |
 | Handheld enclosure, battery | **Not started** |
 
 ---
