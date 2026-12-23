@@ -5,6 +5,8 @@ marker draws 3D content locked to the marker's pose:
   - a glowing wireframe outline box (stands in for the exhibit outline)
   - translucent faces on that box
   - a lit, spinning "info pin" floating above it
+or, for a marker with an exhibit package, the exhibit's own 3D model (OBJ, see
+objmodel.py) placed by its model matrix, animated by the narration cues.
 Camera intrinsics K give the projection matrix; rvec/tvec from solvePnP give
 the model-view matrix (OpenCV -> OpenGL axis flip applied).
 """
@@ -165,6 +167,10 @@ class ARRenderer:
         G.glTexImage2D(G.GL_TEXTURE_2D, 0, G.GL_RGBA8, w, h, 0, G.GL_RGBA, G.GL_UNSIGNED_BYTE, None)
         G.glBlendFunc(G.GL_SRC_ALPHA, G.GL_ONE_MINUS_SRC_ALPHA)
 
+    def load_mesh(self, data):
+        """float32 rows [x y z nx ny nz] (objmodel.load_obj) -> GPU mesh for render() items."""
+        return Mesh(data, G.GL_TRIANGLES)
+
     def _set(self, model_view, color, lit):
         mvp = self.P @ model_view
         # NumPy is row-major; GL expects column-major -> upload the transpose.
@@ -174,8 +180,10 @@ class ARRenderer:
         G.glUniform1f(self.u_lit, lit)
 
     def render(self, frame_bgr, items, t, raw=False):
-        """items: list of (rvec, tvec, size_m, color_rgb). Returns the composited BGR image,
-        or with raw=True the GPU's RGBA buffer (rows bottom-up) for the fast TFT path."""
+        """items: list of (rvec, tvec, size_m, color_rgb) or (rvec, tvec, size_m, color_rgb, model)
+        where model = {"mesh": load_mesh(...), "M": 4x4 model matrix in the marker frame}.
+        Returns the composited BGR image, or with raw=True the GPU's RGBA buffer (rows
+        bottom-up) for the fast TFT path."""
         self.target.bind()
         G.glClear(G.GL_COLOR_BUFFER_BIT | G.GL_DEPTH_BUFFER_BIT)
 
@@ -191,8 +199,16 @@ class ARRenderer:
         # 2) 3D content per marker
         G.glEnable(G.GL_DEPTH_TEST)
         G.glUseProgram(self.mesh_prog)
-        for rvec, tvec, s, col in items:
+        for rvec, tvec, s, col, *model in items:
             V = view_from_pose(rvec, tvec)
+            if model and model[0]:
+                # exhibit model: thin outline of the marker square + the lit model
+                G.glLineWidth(2.0)
+                self._set(V @ np.diag([s, s, 0.02 * s, 1.0]), (*col, 1.0), 0.0)
+                self.box_lines.draw()
+                self._set(V @ model[0]["M"], (*col, 1.0), 1.0)
+                model[0]["mesh"].draw()
+                continue
             box = V @ _S(s)
             G.glLineWidth(3.0)
             self._set(box, (*col, 1.0), 0.0)
@@ -203,7 +219,9 @@ class ARRenderer:
         # translucent faces last, without writing depth, so they do not hide each other
         G.glEnable(G.GL_BLEND)
         G.glDepthMask(0)
-        for rvec, tvec, s, col in items:
+        for rvec, tvec, s, col, *model in items:
+            if model and model[0]:
+                continue
             self._set(view_from_pose(rvec, tvec) @ _S(s), (*col, 0.22), 1.0)
             self.box_tri.draw()
         G.glDepthMask(1)
