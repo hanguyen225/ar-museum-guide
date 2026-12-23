@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Start the screen app at boot (from cron @reboot) and keep it running.
-# Default app: camera viewport. Override with: APP=ar_tft scripts/display_start.sh
+# Default app: camera viewport. Override with: APP=ar_tft (AR only) or APP=guide_tft (full guide:
+# AR + exhibit models + narration on the 3.5 mm jack + buttons) scripts/display_start.sh
 cd "$(dirname "$0")/.." || exit 1
 APP="${APP:-viewport}"
 mkdir -p logs
