@@ -1,0 +1,48 @@
+{
+  "marker_id": null,
+  "title": "Aphrodite",
+  "info": "Roman copy after Praxiteles",
+  "model": null,
+  "up": "-y",
+  "size_mm": 90,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.9,
+    0.88,
+    0.84
+  ],
+  "narration": null,
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This marble figure shows Aphrodite, the Greek goddess of love."
+    },
+    {
+      "t": 5.12,
+      "text": "It is a Roman copy of a Greek sculpture by Praxiteles."
+    },
+    {
+      "t": 9.68,
+      "text": "It is kept at The Usher Gallery in Lincoln."
+    }
+  ],
+  "narration_script": [
+    "This marble figure shows Aphrodite, the Greek goddess of love.",
+    "It is a Roman copy of a Greek sculpture by Praxiteles.",
+    "It is kept at The Usher Gallery in Lincoln."
+  ],
+  "source": {
+    "collection": "Lincoln 3D Scans / threedscans.com (Oliver Laric)",
+    "license": "no copyright restrictions (lincoln3dscans.co.uk/info)",
+    "url": "https://threedscans.com/lincoln/aphrodite/",
+    "museum": "The Usher Gallery, Lincoln"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

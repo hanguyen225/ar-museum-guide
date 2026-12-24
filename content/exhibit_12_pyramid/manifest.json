@@ -1,0 +1,41 @@
+{
+  "marker_id": 12,
+  "title": "Step Pyramid",
+  "info": "Example exhibit C",
+  "model": "model.obj",
+  "up": "z",
+  "size_mm": 60,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.86,
+    0.7,
+    0.4
+  ],
+  "narration": "narration.m4a",
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This is a test narration for the step pyramid."
+    },
+    {
+      "t": 3.74,
+      "text": "It is built from stacked layers, each one smaller than the one below."
+    },
+    {
+      "t": 8.86,
+      "text": "Count the steps as the model turns."
+    },
+    {
+      "t": 12.07,
+      "text": "Real recordings will replace this placeholder voice."
+    }
+  ]
+}

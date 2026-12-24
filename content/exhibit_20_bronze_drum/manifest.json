@@ -1,0 +1,40 @@
+{
+  "marker_id": 20,
+  "title": "Dong Son Bronze Drum",
+  "info": "Northern Vietnam, about 2000 years old",
+  "model": "model.obj",
+  "up": "z",
+  "size_mm": 60.0,
+  "mount": "table",
+  "offset_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotate_deg": 0.0,
+  "spin_dps": 0.0,
+  "color": [
+    0.851,
+    0.6,
+    0.251
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.3,
+      "text": "This is a Dong Son bronze drum, made in northern Vietnam more than two thousand years ago."
+    },
+    {
+      "t": 7.5,
+      "text": "Look at the top. A star with rays sits in the centre, surrounded by rings of flying birds and people."
+    },
+    {
+      "t": 16.0,
+      "text": "Drums like this were played at festivals and ceremonies, and were also a sign of power."
+    },
+    {
+      "t": 23.0,
+      "text": "Press replay to hear this again, or point the guide at the next exhibit."
+    }
+  ]
+}

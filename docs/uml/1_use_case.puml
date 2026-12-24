@@ -1,0 +1,74 @@
+@startuml
+' ====================================================================================================
+' FILE: docs/uml/1_use_case.puml  -  USE CASE DIAGRAM: who can do what with the guide?
+' PlantUML turns this text into the picture 1_use_case.png. Lines that start with ' are comments.
+'   actor = a person or thing outside    usecase = something you can do    -->  = uses
+'   include = always belongs to it       extend = can be added sometimes
+' ====================================================================================================
+' AR Museum Guide - use cases (code: renderer/ar_tft.py, renderer/narration.py, authoring/server.py)
+' Look: frames as simple rectangles
+skinparam packageStyle rectangle
+' Look: no shadows
+skinparam shadowing false
+' The visitor of the museum
+actor Visitor
+' The person who prepares the exhibits
+actor Curator
+' The printed marker, a real thing
+actor "Printed ArUco\nmarker (50 mm)" as Marker <<physical>>
+
+' Frame: what the handheld device can do
+rectangle "Handheld guide (Raspberry Pi 4 + camera + 2.8-inch screen + 3.5 mm jack + 4 buttons)" {
+  ' point it at an exhibit
+  usecase "Point the guide\nat an exhibit" as UC1
+  ' see the model
+  usecase "See the 3D model\non the marker" as UC2
+  ' hear the voice
+  usecase "Hear the narration\nwith captions" as UC3
+  ' pause button
+  usecase "Pause / continue\n(PAUSE button)" as UC4
+  ' replay button
+  usecase "Replay from the start\n(REPLAY button)" as UC5
+  ' volume buttons
+  usecase "Change volume\n(VOL - / VOL +)" as UC6
+  ' continue after a short interruption
+  usecase "Resume where it stopped\n(look back within 20 s)" as UC7
+}
+' Frame: what the web tool can do
+rectangle "Authoring tool (web page, port 8000)" {
+  ' create and change exhibits
+  usecase "Create / edit an\nexhibit package" as UC10
+  ' upload files
+  usecase "Upload model (OBJ)\nand narration audio" as UC11
+  ' set the times of the captions
+  usecase "Time the captions\nwhile listening" as UC12
+  ' print the marker
+  usecase "Print the exhibit's\nmarker" as UC13
+}
+' The visitor points,
+Visitor --> UC1
+' pauses,
+Visitor --> UC4
+' replays,
+Visitor --> UC5
+' and changes the volume
+Visitor --> UC6
+' Pointing always shows the model
+UC1 ..> UC2 : <<include>>
+' and always starts the voice
+UC1 ..> UC3 : <<include>>
+' Continuing is a special case of hearing the voice
+UC7 ..> UC3 : <<extend>>
+' Pointing needs the marker
+UC1 -right- Marker
+' The curator edits exhibits,
+Curator --> UC10
+' which includes uploading files
+UC10 ..> UC11 : <<include>>
+' and setting the captions
+UC10 ..> UC12 : <<include>>
+' The curator prints markers
+Curator --> UC13
+' Remark below the picture of "edit"
+note bottom of UC10 : Saving touches content/.changed:\nthe running guide reloads within 1 s
+@enduml

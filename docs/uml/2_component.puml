@@ -1,0 +1,125 @@
+@startuml
+' ====================================================================================================
+' FILE: docs/uml/2_component.puml  -  COMPONENT DIAGRAM: which parts are there, and what do they send to each other?
+'   node = a device     package = a process (running program)     [name] as X = one part, X is its short name
+'   A --> B : text  = A gives "text" to B       A ..> B = B reads a file
+' ====================================================================================================
+' AR Museum Guide - components, threads and processes (renderer/ar_tft.py main())
+' Look: parts as simple rectangles
+skinparam componentStyle rectangle
+' Look: no shadows
+skinparam shadowing false
+' Look: size of the letters
+skinparam defaultFontSize 12
+
+' THE PI
+node "Raspberry Pi 4 (Debian 13, Python 3.13)" {
+  ' Process 1: the guide
+  package "Process: ar_tft.py (cores 0-2)" {
+    ' thread that takes the camera pictures
+    [Camera thread\nLatestFrame (viewport.py)] as CAM
+    ' thread that finds the markers
+    [Tracker thread\nArUco + solvePnP + PoseFilter\n(ar_tft.Tracker, tracker/pose.py)] as TRK
+    ' the main loop
+    [Main loop\nview, labels, captions, HUD\n(ar_tft.main)] as MAIN
+    ' draws the 3D models
+    [ARRenderer\nOpenGL ES 3.1 via EGL\n(ar_renderer.py, gles.py)] as REN
+    ' decides when the voice starts and stops
+    [Guide state machine\n(narration.Guide)] as GUIDE
+    ' thread that plays the voice
+    [NarrationPlayer thread\naudio master clock\n(narration.py)] as PLAY
+    ' all exhibits
+    [ContentLibrary\n(content.py)] as LIB
+    ' thread that watches the buttons
+    [Buttons thread\n(buttons.py)] as BTN
+    ' the status bar
+    [SysStats OSD\n(osd.py)] as OSD
+  }
+  ' Process 2: only for the screen
+  package "Process: display (core 3)" {
+    ' sends the pictures to the screen
+    [ILI9341 driver\n(tft_spi._display_proc)] as DISP
+  }
+  ' Process 3: a program that belongs to Linux
+  package "Process: aplay" {
+    ' gives the sound to the sound card
+    [ALSA aplay\n(raw PCM from pipe)] as APLAY
+  }
+  ' Process 4: the web tool, only when it is needed
+  package "Process: authoring server (optional)" {
+    ' the web server
+    [HTTP server :8000\n(authoring/server.py + web/)] as AUTH
+  }
+  ' Folder of an exhibit
+  folder "content/<exhibit>/" as CONTENT {
+    ' its files
+    file "manifest.json\nmodel.obj\nnarration.m4a" as PKG
+  }
+  ' The camera calibration
+  file "calib/camera.yaml" as CAL
+  ' The settings
+  file "settings.conf" as CONF
+}
+' THE HARDWARE connected to it
+node "Hardware" {
+  ' camera
+  [Pi Camera (CSI)\npicamera2/libcamera] as HWCAM
+  ' screen
+  [2.8-inch ILI9341 screen\nSPI0 62.5 MHz, DC 24, RST 25] as HWTFT
+  ' audio jack
+  [3.5 mm jack\nbcm2835 Headphones] as HWJACK
+  ' buttons
+  [4 push buttons\nGPIO 5/6/13/26] as HWBTN
+  ' graphics chip
+  [V3D GPU] as GPU
+}
+
+' WHO GIVES WHAT TO WHOM: camera pictures
+HWCAM --> CAM : 640x480 RGB, 30 fps
+' newest picture to the tracker
+CAM --> TRK : newest frame
+' newest picture to the main loop
+CAM --> MAIN : newest frame
+' position of the markers
+TRK --> MAIN : poses (id, rvec, tvec)
+' calibration numbers
+CAL ..> TRK : K, distortion
+' settings
+CONF ..> MAIN : volume, model spin,\nscreen / camera rotation
+' which exhibits are visible, and how far away
+MAIN --> GUIDE : visible exhibits + distance
+' pressed buttons
+BTN --> MAIN : button events (queue)
+' state of the pins
+HWBTN --> BTN : /dev/gpiomem
+' orders for the voice
+GUIDE --> PLAY : play / pause / resume / stop
+' position of the voice
+PLAY --> GUIDE : position (clock), ended
+' the sound in small blocks
+PLAY --> APLAY : 20 ms PCM blocks (pipe)
+' the sound to the jack
+APLAY --> HWJACK : ALSA, 100 ms buffer
+' everything needed for drawing
+MAIN --> REN : camera picture + poses + exhibits
+' the GPU does the work
+REN --> GPU
+' the finished picture back
+REN --> MAIN : RGBA frame
+' the picture for the screen
+MAIN --> DISP : RGB565 frame (pipe, 'ready' hand-off)
+' the picture over the wire
+DISP --> HWTFT : SPI, ~20 ms per frame
+' 3D models
+LIB --> REN : models
+' sound files
+LIB --> PLAY : narration files
+' titles and captions
+LIB --> MAIN : titles, captions
+' exhibits are read from their folders
+PKG ..> LIB
+' the web tool writes them
+AUTH --> PKG : writes; touches .changed
+' values for the status bar
+OSD --> MAIN : temp, CPU, GPU, fps
+@enduml

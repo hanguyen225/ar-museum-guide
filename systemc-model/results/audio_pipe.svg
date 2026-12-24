@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Segoe UI, Arial, sans-serif"><rect width="760" height="440" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Audio: a smaller pipe keeps captions in step, but forgives shorter stalls</text>
+<text x="20.0" y="48.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">SystemC model of audio thread -> pipe -> aplay -> 100 ms ALSA buffer</text>
+<line x1="64" x2="720" y1="378.0" y2="378.0" stroke="#e7e7e7"/>
+<text x="56.0" y="382.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="64" x2="720" y1="306.5" y2="306.5" stroke="#e7e7e7"/>
+<text x="56.0" y="310.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">200</text>
+<line x1="64" x2="720" y1="235.0" y2="235.0" stroke="#e7e7e7"/>
+<text x="56.0" y="239.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">400</text>
+<line x1="64" x2="720" y1="163.5" y2="163.5" stroke="#e7e7e7"/>
+<text x="56.0" y="167.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">600</text>
+<line x1="64" x2="720" y1="92.0" y2="92.0" stroke="#e7e7e7"/>
+<text x="56.0" y="96.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">800</text>
+<text x="20.0" y="78.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Milliseconds</text>
+<rect x="274" y="67" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="292.0" y="78.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Captions ahead of the sound</text>
+<rect x="464" y="67" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="482.0" y="78.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Longest stall without a gap</text>
+<path d="M104.6 378.0 v-17.6 q0 -4 4 -4 h16 q4 0 4 4 v17.6 z" fill="#257de0"/>
+<text x="116.6" y="350.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">60</text>
+<path d="M130.6 378.0 v-46.1 q0 -4 4 -4 h16 q4 0 4 4 v46.1 z" fill="#f47230"/>
+<text x="142.6" y="321.9" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">140</text>
+<text x="129.6" y="396.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">4 KB</text>
+<path d="M235.8 378.0 v-31.9 q0 -4 4 -4 h16 q4 0 4 4 v31.9 z" fill="#257de0"/>
+<text x="247.8" y="336.1" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">100</text>
+<path d="M261.8 378.0 v-60.4 q0 -4 4 -4 h16 q4 0 4 4 v60.4 z" fill="#f47230"/>
+<text x="273.8" y="307.6" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">180</text>
+<text x="260.8" y="396.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">8 KB</text>
+<path d="M367.0 378.0 v-60.5 q0 -4 4 -4 h16 q4 0 4 4 v60.5 z" fill="#257de0"/>
+<text x="379.0" y="307.5" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">180</text>
+<path d="M393.0 378.0 v-88.9 q0 -4 4 -4 h16 q4 0 4 4 v88.9 z" fill="#f47230"/>
+<text x="405.0" y="279.1" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">260</text>
+<text x="392.0" y="396.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">16 KB</text>
+<path d="M498.2 378.0 v-117.7 q0 -4 4 -4 h16 q4 0 4 4 v117.7 z" fill="#257de0"/>
+<text x="510.2" y="250.3" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">340</text>
+<path d="M524.2 378.0 v-146.2 q0 -4 4 -4 h16 q4 0 4 4 v146.2 z" fill="#f47230"/>
+<text x="536.2" y="221.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">420</text>
+<text x="523.2" y="396.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">32 KB</text>
+<path d="M629.4 378.0 v-232.1 q0 -4 4 -4 h16 q4 0 4 4 v232.1 z" fill="#257de0"/>
+<text x="641.4" y="135.9" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">660</text>
+<path d="M655.4 378.0 v-260.6 q0 -4 4 -4 h16 q4 0 4 4 v260.6 z" fill="#f47230"/>
+<text x="667.4" y="107.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">740</text>
+<text x="654.4" y="396.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="400">64 KB</text>
+<text x="654.4" y="412.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Linux default</text>
+<text x="392.0" y="428.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">Size of the pipe in front of aplay</text>
+</svg>

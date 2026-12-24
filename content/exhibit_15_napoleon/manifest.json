@@ -1,0 +1,36 @@
+{
+  "marker_id": 15,
+  "title": "Cesar",
+  "info": "Marble, after Antoine-Denis Chaudet",
+  "model": "model.obj",
+  "up": "-y",
+  "size_mm": 75.0,
+  "mount": "table",
+  "offset_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "rotate_deg": 0.0,
+  "spin_dps": 15.0,
+  "color": [
+    0.902,
+    0.878,
+    0.839
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This marble portrait shows Napoleon."
+    },
+    {
+      "t": 3.4,
+      "text": "The catalogue names the French sculptor Antoine-Denis Chaudet as its artist."
+    },
+    {
+      "t": 8.7,
+      "text": "It is kept at The Usher Gallery in Lincoln."
+    }
+  ]
+}

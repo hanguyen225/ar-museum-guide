@@ -1,0 +1,312 @@
+{
+ "calibration": {
+  "chunk_overhead_us": 23.4,
+  "gil": 0.47,
+  "cam_ms": 7.5,
+  "view_ms": 8.165,
+  "render_ms": 5.202,
+  "show_ms": 1.461,
+  "track_ms": 16.469,
+  "cam_delay_ms": 47.8
+ },
+ "fit_60fps": {
+  "screen_fps": 53.5,
+  "tracker_hz": 49.5
+ },
+ "checks": [
+  [
+   "SPI time per frame, 83.3 MHz",
+   15.7,
+   15.6348,
+   "ms"
+  ],
+  [
+   "SPI time per frame, 125 MHz",
+   10.8,
+   10.7196,
+   "ms"
+  ],
+  [
+   "Screen rate, 30 fps cap, 0 markers",
+   30.0,
+   30.0003,
+   "fps"
+  ],
+  [
+   "Screen rate, 30 fps cap, 1 marker",
+   30.0,
+   30.0004,
+   "fps"
+  ],
+  [
+   "Screen rate, 30 fps cap, 3 markers",
+   30.0,
+   30.0001,
+   "fps"
+  ],
+  [
+   "Screen rate, 30 fps cap, 62.5 MHz screen",
+   30.0,
+   30.0003,
+   "fps"
+  ],
+  [
+   "Screen rate, 60 fps cap, 1 marker",
+   39.7,
+   46.837,
+   "fps"
+  ],
+  [
+   "Screen rate, 60 fps cap, 3 markers",
+   33.4,
+   37.3973,
+   "fps"
+  ],
+  [
+   "Tracker rate, 30 fps cap, 1 marker",
+   29.7,
+   30.0013,
+   "Hz"
+  ],
+  [
+   "Tracker rate, 60 fps cap, 1 marker",
+   53.3,
+   49.4262,
+   "Hz"
+  ],
+  [
+   "Tracker rate, 60 fps cap, 3 markers",
+   50.9,
+   49.3522,
+   "Hz"
+  ],
+  [
+   "Latency marker -> pose, 30 fps cap, shortest",
+   103,
+   112.9495,
+   "ms"
+  ],
+  [
+   "Latency marker -> pose, 30 fps cap, longest",
+   150,
+   147.1164,
+   "ms"
+  ],
+  [
+   "Latency marker -> pose, 60 fps cap, median",
+   112,
+   114.04303333333333,
+   "ms"
+  ]
+ ],
+ "whatifs": {
+  "spi": [
+   {
+    "mhz": 41.6667,
+    "cap": 30,
+    "fps": 30.001,
+    "spi_ms": 30.3804
+   },
+   {
+    "mhz": 50,
+    "cap": 30,
+    "fps": 30.0004,
+    "spi_ms": 25.4652
+   },
+   {
+    "mhz": 55.5556,
+    "cap": 30,
+    "fps": 30.0003,
+    "spi_ms": 23.0076
+   },
+   {
+    "mhz": 62.5,
+    "cap": 30,
+    "fps": 30.0003,
+    "spi_ms": 20.55
+   },
+   {
+    "mhz": 71.4286,
+    "cap": 30,
+    "fps": 30.0003,
+    "spi_ms": 18.0924
+   },
+   {
+    "mhz": 83.3333,
+    "cap": 30,
+    "fps": 30.0003,
+    "spi_ms": 15.6348
+   },
+   {
+    "mhz": 125,
+    "cap": 30,
+    "fps": 30.0003,
+    "spi_ms": 10.7196
+   },
+   {
+    "mhz": 41.6667,
+    "cap": 60,
+    "fps": 32.916,
+    "spi_ms": 30.3804
+   },
+   {
+    "mhz": 50,
+    "cap": 60,
+    "fps": 39.2693,
+    "spi_ms": 25.4652
+   },
+   {
+    "mhz": 55.5556,
+    "cap": 60,
+    "fps": 43.4639,
+    "spi_ms": 23.0076
+   },
+   {
+    "mhz": 62.5,
+    "cap": 60,
+    "fps": 48.6231,
+    "spi_ms": 20.55
+   },
+   {
+    "mhz": 71.4286,
+    "cap": 60,
+    "fps": 53.0887,
+    "spi_ms": 18.0924
+   },
+   {
+    "mhz": 83.3333,
+    "cap": 60,
+    "fps": 53.5577,
+    "spi_ms": 15.6348
+   },
+   {
+    "mhz": 125,
+    "cap": 60,
+    "fps": 53.5662,
+    "spi_ms": 10.7196
+   }
+  ],
+  "design": [
+   {
+    "name": "now: newest frame, 30 fps, 62.5 MHz",
+    "screen_fps": 30.0003,
+    "tracker_hz": 30.0013,
+    "picture_age_ms": 107.9316,
+    "pose_lag_frames": 1.0,
+    "to_screen_ms_median": 155.5759
+   },
+   {
+    "name": "queue of 4 frames, 30 fps",
+    "screen_fps": 30.0003,
+    "tracker_hz": 30.0013,
+    "picture_age_ms": 107.9316,
+    "pose_lag_frames": 1.0,
+    "to_screen_ms_median": 155.5759
+   },
+   {
+    "name": "newest frame, 60 fps cap, 1 marker",
+    "screen_fps": 46.4033,
+    "tracker_hz": 49.5021,
+    "picture_age_ms": 116.4245,
+    "pose_lag_frames": 1.2112,
+    "to_screen_ms_median": 148.9823
+   },
+   {
+    "name": "queue of 4 frames, 60 fps cap, 1 marker",
+    "screen_fps": 46.4033,
+    "tracker_hz": 49.5021,
+    "picture_age_ms": 185.7103,
+    "pose_lag_frames": 0.8823,
+    "to_screen_ms_median": 209.6482
+   },
+   {
+    "name": "draw after this frame's pose is ready, 30 fps",
+    "screen_fps": 30.0014,
+    "tracker_hz": 30.0014,
+    "picture_age_ms": 115.7623,
+    "pose_lag_frames": 0.0,
+    "to_screen_ms_median": 128.7576
+   },
+   {
+    "name": "screen written by the main loop (no display process), 30 fps",
+    "screen_fps": 27.9402,
+    "tracker_hz": 30.0012,
+    "picture_age_ms": 124.0901,
+    "pose_lag_frames": 0.251,
+    "to_screen_ms_median": 150.7879
+   },
+   {
+    "name": "tracker twice as slow, 30 fps",
+    "screen_fps": 30.0003,
+    "tracker_hz": 29.9492,
+    "picture_age_ms": 107.9151,
+    "pose_lag_frames": 1.5459,
+    "to_screen_ms_median": 179.0571
+   }
+  ],
+  "audio": [
+   {
+    "pages": 1,
+    "play_to_sound_ms": 173.0,
+    "clock_ahead_ms": 60.3712,
+    "pause_tail_ms": 177.0,
+    "underruns": 0.0,
+    "silent_ms": 0.0
+   },
+   {
+    "pages": 2,
+    "play_to_sound_ms": 213.0,
+    "clock_ahead_ms": 100.4296,
+    "pause_tail_ms": 217.0,
+    "underruns": 0.0,
+    "silent_ms": 0.0
+   },
+   {
+    "pages": 4,
+    "play_to_sound_ms": 293.0,
+    "clock_ahead_ms": 180.4691,
+    "pause_tail_ms": 297.0,
+    "underruns": 0.0,
+    "silent_ms": 0.0
+   },
+   {
+    "pages": 8,
+    "play_to_sound_ms": 453.0,
+    "clock_ahead_ms": 340.4749,
+    "pause_tail_ms": 457.0,
+    "underruns": 0.0,
+    "silent_ms": 0.0
+   },
+   {
+    "pages": 16,
+    "play_to_sound_ms": 773.0,
+    "clock_ahead_ms": 660.3856,
+    "pause_tail_ms": 777.0,
+    "underruns": 0.0,
+    "silent_ms": 0.0
+   }
+  ],
+  "stall": [
+   {
+    "pages": 1,
+    "survives_ms": 140
+   },
+   {
+    "pages": 2,
+    "survives_ms": 180
+   },
+   {
+    "pages": 4,
+    "survives_ms": 260
+   },
+   {
+    "pages": 8,
+    "survives_ms": 420
+   },
+   {
+    "pages": 16,
+    "survives_ms": 740
+   }
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "marker_id": 22,
+  "title": "Stone Stele",
+  "info": "Carved stone on a base",
+  "model": "model.obj",
+  "up": "z",
+  "size_mm": 65,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.75,
+    0.75,
+    0.7
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.3,
+      "text": "This stone stele stands on a carved base, like the doctors' stelae at the Temple of Literature in Hanoi."
+    },
+    {
+      "t": 8.023,
+      "text": "Those stelae record the names of scholars who passed the royal examinations, starting from 1442."
+    },
+    {
+      "t": 16.326,
+      "text": "Each one stands on a stone tortoise, a symbol of long life and wisdom."
+    },
+    {
+      "t": 22.345,
+      "text": "Press replay to hear this again, or point the guide at the next exhibit."
+    }
+  ],
+  "narration_script": [
+    "This stone stele stands on a carved base, like the doctors' stelae at the Temple of Literature in Hanoi.",
+    "Those stelae record the names of scholars who passed the royal examinations, starting from 1442.",
+    "Each one stands on a stone tortoise, a symbol of long life and wisdom.",
+    "Press replay to hear this again, or point the guide at the next exhibit."
+  ],
+  "source": {
+    "author": "Tran Gia Huy (team member), WP3 sample exhibit",
+    "model": "procedural (made in code)",
+    "original": "github ar-museum-guide content/stone_stele (marker 4, 30 mm)"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

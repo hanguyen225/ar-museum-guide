@@ -1,0 +1,97 @@
+@startuml
+' ====================================================================================================
+' FILE: docs/uml/3_sequence_marker_to_sound.puml  -  SEQUENCE DIAGRAM: what happens, one step after the other, from
+' "the camera sees a marker" to "you see the model and hear the voice"
+'   participant = a part of the program     A -> B : text = A sends something to B     --> = answer
+'   activate / deactivate = this part is working     alt / else = either this or that
+' ====================================================================================================
+' AR Museum Guide - "marker comes into view -> sound and picture" (renderer/ar_tft.py, renderer/narration.py)
+' Look: no shadows
+skinparam shadowing false
+' Look: text in the middle of the arrows
+skinparam sequenceMessageAlign center
+' Give every arrow a number
+autonumber
+' The parts, from left to right: camera
+participant "Pi Camera" as HWCAM
+' thread for the camera
+participant "Camera thread\n(LatestFrame)" as CAM
+' thread that finds the markers
+participant "Tracker thread" as TRK
+' main loop
+participant "Main loop" as MAIN
+' decides about the voice
+participant "Guide\n(state machine)" as G
+' plays the voice
+participant "NarrationPlayer\n+ aplay" as P
+' draws the 3D models
+participant "ARRenderer\n(GPU)" as R
+' sends pictures to the screen
+participant "Display process\n(SPI)" as D
+' the visitor
+actor Visitor
+
+' This happens 30 times per second
+== every frame (33 ms at 30 fps) ==
+' a new picture
+HWCAM -> CAM : frame (exposure + ISP)
+' the tracker gets it
+CAM -> TRK : newest frame
+' the tracker starts to work
+activate TRK
+' finds markers and calculates their position
+TRK -> TRK : detectMarkers + solvePnP\n(IPPE_SQUARE) + PoseFilter\n14-19 ms
+' finished
+deactivate TRK
+' the main loop gets the same picture
+CAM -> MAIN : newest frame
+' the main loop starts to work
+activate MAIN
+' makes the picture fit for the screen
+MAIN -> MAIN : scale + rotate view (~8.6 ms)
+' asks for the marker positions
+MAIN -> TRK : poses()
+' gets them
+TRK --> MAIN : [(id, rvec, tvec)]
+' tells which exhibits are visible
+MAIN -> G : update({id: distance})
+' Case 1: visible for long enough
+alt exhibit seen for 0.4 s (dwell) and has narration
+  ' start the voice
+  G -> P : play(id, start = 0 or saved position)
+  ' the voice is sent in small blocks
+  P -> P : 20 ms PCM blocks -> pipe -> aplay;\nposition = written - 100 ms ALSA buffer
+  ' the visitor hears it
+  P -> Visitor : sound from the 3.5 mm jack\n(~0.8 s after play)
+' Case 2: not yet, or it is already playing
+else not yet / already playing
+  ' nothing to do
+  G --> MAIN : (nothing)
+' End of the two cases
+end
+' which caption is needed?
+MAIN -> G : caption(id)
+' where is the voice?
+G -> P : position()
+' answer in seconds
+P --> G : seconds heard
+' the caption
+G --> MAIN : (state, caption text, progress)
+' draw everything
+MAIN -> R : render(view, poses, exhibits)
+' the finished picture
+R --> MAIN : RGBA frame (~5.7 ms)
+' hand it to the screen process
+MAIN -> D : RGB565 frame (hand-off ~1.8 ms)
+' the main loop is finished with this picture
+deactivate MAIN
+' the visitor sees it
+D -> Visitor : picture on screen\n(SPI ~20 ms at 62.5 MHz)
+' Remark with the measured times
+note over HWCAM, D
+Measured: marker shown -> pose ready 130 ms (median, 30 fps);
++ render + SPI ~15-20 ms -> ~145 ms to screen (estimate).
+play() comes 0.40-0.44 s after the first pose (0.4 s dwell). The sound follows after the audio queue:
+pipe + aplay + ALSA. SystemC model: 0.77 s. Queue measured on the Pi: 0.72 s (2026-12-24).
+end note
+@enduml

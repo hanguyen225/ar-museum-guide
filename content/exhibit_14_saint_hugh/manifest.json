@@ -1,0 +1,48 @@
+{
+  "marker_id": 14,
+  "title": "Saint Hugh",
+  "info": "Stone, Victorian, Lincoln",
+  "model": "model.obj",
+  "up": "y",
+  "size_mm": 90,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.7,
+    0.66,
+    0.58
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This stone figure shows Saint Hugh."
+    },
+    {
+      "t": 3.11,
+      "text": "It dates from the Victorian period and stands at St Hugh's in Lincoln."
+    },
+    {
+      "t": 8.25,
+      "text": "The model was made from a 3D scan of the real statue."
+    }
+  ],
+  "narration_script": [
+    "This stone figure shows Saint Hugh.",
+    "It dates from the Victorian period and stands at St Hugh's in Lincoln.",
+    "The model was made from a 3D scan of the real statue."
+  ],
+  "source": {
+    "collection": "Lincoln 3D Scans / threedscans.com (Oliver Laric)",
+    "license": "no copyright restrictions (lincoln3dscans.co.uk/info)",
+    "url": "https://threedscans.com/lincoln/saint-hughs/",
+    "museum": "St Hugh's, Lincoln"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

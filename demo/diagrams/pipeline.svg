@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold">AR Museum Guide — runtime pipeline (Raspberry Pi 4)</text>
+<g stroke="#333" stroke-width="1.5">
+<rect x="30" y="70" width="170" height="90" rx="8" fill="#e8f1fb"/>
+<rect x="270" y="70" width="230" height="90" rx="8" fill="#e8f7ec"/>
+<rect x="270" y="210" width="230" height="200" rx="8" fill="#fff6e0"/>
+<rect x="570" y="210" width="200" height="90" rx="8" fill="#f3e8fb"/>
+<rect x="830" y="210" width="140" height="90" rx="8" fill="#eee"/>
+<rect x="570" y="350" width="200" height="90" rx="8" fill="#fde8e8"/>
+<rect x="830" y="350" width="140" height="90" rx="8" fill="#eee"/>
+<rect x="30" y="250" width="170" height="120" rx="8" fill="#f5f5f5"/>
+<rect x="30" y="460" width="470" height="70" rx="8" fill="#f5f5f5"/>
+</g>
+<text x="115" y="98" text-anchor="middle" font-weight="bold">Camera thread</text>
+<text x="115" y="120" text-anchor="middle">OV5647 → ISP flip</text>
+<text x="115" y="140" text-anchor="middle">640×480 @ 30 fps</text>
+<text x="385" y="98" text-anchor="middle" font-weight="bold">Tracker thread  (WP1)</text>
+<text x="385" y="120" text-anchor="middle">ArUco detect (DICT_6X6_250)</text>
+<text x="385" y="140" text-anchor="middle">solvePnP IPPE → pose filter · ~19 ms</text>
+<text x="385" y="238" text-anchor="middle" font-weight="bold">Main thread  (WP2 + WP3 logic)</text>
+<text x="385" y="262" text-anchor="middle">1. turn 90°, crop, 320×240</text>
+<text x="385" y="284" text-anchor="middle">2. name tags (OpenCV 2D)</text>
+<text x="385" y="306" text-anchor="middle">3. Guide.update → state machine</text>
+<text x="385" y="328" text-anchor="middle">4. caption + status bars</text>
+<text x="385" y="350" text-anchor="middle">5. OpenGL ES 3.1 on GPU:</text>
+<text x="385" y="370" text-anchor="middle">camera texture + 3D models</text>
+<text x="385" y="392" text-anchor="middle">6. HUD copied on top · ~16 ms</text>
+<text x="670" y="238" text-anchor="middle" font-weight="bold">Display process</text>
+<text x="670" y="260" text-anchor="middle">own CPU core 3</text>
+<text x="670" y="282" text-anchor="middle">RGB565 → SPI 62.5 MHz</text>
+<text x="900" y="250" text-anchor="middle" font-weight="bold">2.8" TFT</text>
+<text x="900" y="272" text-anchor="middle">ILI9341 320×240</text>
+<text x="670" y="378" text-anchor="middle" font-weight="bold">Audio thread</text>
+<text x="670" y="400" text-anchor="middle">AAC→PCM (once, PyAV)</text>
+<text x="670" y="420" text-anchor="middle">20 ms blocks → aplay</text>
+<text x="900" y="390" text-anchor="middle" font-weight="bold">ALSA → jack</text>
+<text x="900" y="412" text-anchor="middle">100 ms buffer</text>
+<text x="115" y="278" text-anchor="middle" font-weight="bold">Content</text>
+<text x="115" y="300" text-anchor="middle">content/&lt;exhibit&gt;/</text>
+<text x="115" y="320" text-anchor="middle">manifest · model.obj</text>
+<text x="115" y="340" text-anchor="middle">narration.m4a · cues</text>
+<text x="115" y="360" text-anchor="middle" font-size="12">(hot reload 1 s)</text>
+<text x="265" y="488" text-anchor="middle" font-weight="bold">Authoring web tool (optional, port 8000)</text>
+<text x="265" y="510" text-anchor="middle">create/edit exhibits · upload model + audio (→ AAC) · caption editor</text>
+<g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M200,115 L268,115"/>
+<path d="M115,160 L115,190 L385,190 L385,208"/>
+<path d="M385,160 L385,180" stroke-dasharray="5,4"/>
+<path d="M500,255 L568,255"/>
+<path d="M770,255 L828,255"/>
+<path d="M770,395 L828,395"/>
+<path d="M500,390 L568,390" stroke="#c33"/>
+<path d="M568,370 L500,370" stroke="#c33" stroke-dasharray="5,4"/>
+<path d="M200,310 L268,310"/>
+<path d="M115,458 L115,372"/>
+</g>
+<text x="230" y="185" font-size="12" fill="#555">newest frame</text>
+<text x="395" y="176" font-size="12" fill="#555">newest poses</text>
+<text x="505" y="246" font-size="12" fill="#555">RGBA</text>
+<text x="505" y="408" font-size="12" fill="#c33">play/pause</text>
+<text x="505" y="362" font-size="12" fill="#c33">audio clock</text>
+<text x="520" y="480" font-size="13" fill="#333">Every stage takes only the NEWEST item: no queues, no growing delay.</text>
+<text x="520" y="502" font-size="13" fill="#333">Audio position = master clock for the captions.</text>
+<text x="520" y="524" font-size="13" fill="#333">Measured: 30.0 fps · CPU 28–40 % · 130 ms marker → pose.</text>
+</svg>

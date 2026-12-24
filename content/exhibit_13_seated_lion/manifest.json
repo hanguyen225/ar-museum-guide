@@ -1,0 +1,48 @@
+{
+  "marker_id": 13,
+  "title": "Seated Lion",
+  "info": "Stone, The Collection, Lincoln",
+  "model": "model.obj",
+  "up": "-z",
+  "size_mm": 75,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.72,
+    0.68,
+    0.6
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This is a seated lion carved in stone."
+    },
+    {
+      "t": 3.44,
+      "text": "It belongs to The Collection, a museum in Lincoln, England."
+    },
+    {
+      "t": 8.64,
+      "text": "The model you see was made from a 3D scan of the real sculpture."
+    }
+  ],
+  "narration_script": [
+    "This is a seated lion carved in stone.",
+    "It belongs to The Collection, a museum in Lincoln, England.",
+    "The model you see was made from a 3D scan of the real sculpture."
+  ],
+  "source": {
+    "collection": "Lincoln 3D Scans / threedscans.com (Oliver Laric)",
+    "license": "no copyright restrictions (lincoln3dscans.co.uk/info)",
+    "url": "https://threedscans.com/lincoln/leon/",
+    "museum": "The Collection, Lincoln"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

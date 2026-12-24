@@ -1,0 +1,49 @@
+{
+  "marker_id": 18,
+  "title": "Cosmic Buddha",
+  "info": "Limestone, Northern Qi, 550-577",
+  "model": "model.obj",
+  "up": "y",
+  "size_mm": 90,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.6,
+    0.55,
+    0.48
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This limestone Buddha wears robes carved with scenes of the Realms of Desire."
+    },
+    {
+      "t": 5.32,
+      "text": "It was made during the Northern Qi dynasty, between 550 and 577."
+    },
+    {
+      "t": 13.21,
+      "text": "It belongs to the Freer Gallery of Art at the Smithsonian."
+    }
+  ],
+  "narration_script": [
+    "This limestone Buddha wears robes carved with scenes of the Realms of Desire.",
+    "It was made during the Northern Qi dynasty, between 550 and 577.",
+    "It belongs to the Freer Gallery of Art at the Smithsonian."
+  ],
+  "source": {
+    "collection": "Smithsonian 3D Digitization (3d.si.edu)",
+    "license": "CC0 (public domain)",
+    "url": "https://3d.si.edu/",
+    "museum": "Freer Gallery of Art, Smithsonian (F1923.15)",
+    "object": "Buddha draped in robes portraying the Realms of Desire"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<!-- FILE: authoring/web/index.html  =  the web page of the authoring tool. It is sent by authoring/server.py. -->
+<!-- A web page has three parts, all in this file: -->
+<!--   HTML   (the tags in angle brackets)   what is on the page -->
+<!--   CSS    (between "style" tags)         how it looks -->
+<!--   script (JavaScript, at the end)       what happens when you click -->
+<!-- English is the language of the page: -->
+<html lang="en">
+<!-- Head: information about the page, not visible -->
+<head>
+<!-- Letters are stored as UTF-8 (all languages) -->
+<meta charset="utf-8">
+<!-- Fit the width of a phone or tablet -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Text in the tab of the browser -->
+<title>AR Museum Guide – Authoring</title>
+<!-- CSS: how everything looks. Form of a rule:   what { property: value; } -->
+<style>
+  /* The colours, each with a name: background, cards, text, grey text, lines, main colour, good, bad */
+  :root { --bg:#f4f2ee; --card:#fff; --ink:#1d1d1f; --mute:#6b6b70; --line:#dedad3; --acc:#b4532a; --ok:#2f7d4f; --bad:#b42a2a; }
+  /* Widths include padding and border */
+  * { box-sizing: border-box; }
+  /* Whole page: no margin, font, colours */
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  /* Top bar: content in one row, with a line below */
+  header { padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); display:flex; align-items:baseline; gap:14px; }
+  /* Title in the bar */
+  header h1 { font-size:18px; margin:0; }
+  /* Small grey text beside it */
+  header span { color:var(--mute); font-size:13px; }
+  /* The bar may use two rows on small screens */
+  header { flex-wrap:wrap; }
+  /* Volume control: at the right side of the bar */
+  header .vol { display:flex; align-items:center; gap:8px; margin:0 0 0 auto; color:var(--ink); font-size:14px; }
+  /* Width and colour of the slider */
+  header .vol input { width:170px; accent-color:var(--acc); }
+  /* Number beside the slider */
+  header .vol output { width:44px; text-align:right; font-variant-numeric:tabular-nums; }
+  /* Message beside it; red when something is wrong */
+  header #volMsg { min-width:64px; } header #volMsg.bad { color:var(--bad); }
+  /* Below the bar: list (260 pixels) and editor side by side */
+  main { display:grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 52px); }
+  /* The list on the left */
+  nav { border-right:1px solid var(--line); padding:12px; background:#faf9f6; }
+  /* One exhibit in the list */
+  nav button.item { display:block; width:100%; text-align:left; border:1px solid transparent; background:none; padding:8px 10px; border-radius:6px; cursor:pointer; font:inherit; }
+  /* Mouse over it */
+  nav button.item:hover { background:#efece6; }
+  /* The selected one */
+  nav button.item.sel { background:var(--card); border-color:var(--line); }
+  /* Marker number in the list */
+  nav .id { color:var(--mute); font-variant-numeric: tabular-nums; margin-right:6px; }
+  /* Red error text in the list */
+  nav .warn { color:var(--bad); font-size:12px; display:block; }
+  /* The editor on the right */
+  section { padding:18px 24px; max-width: 1100px; }
+  /* Editor: two columns */
+  .grid { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:20px; }
+  /* Boxes with a border */
+  fieldset { border:1px solid var(--line); border-radius:8px; background:var(--card); padding:12px 14px 14px; margin:0 0 16px; }
+  /* Title of a box */
+  legend { font-weight:600; padding:0 6px; }
+  /* Small text above an input field */
+  label { display:block; font-size:13px; color:var(--mute); margin:8px 0 3px; }
+  /* Input fields */
+  input[type=text], input[type=number], select { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:5px; font:inherit; background:#fff; }
+  /* Three fields side by side */
+  .row { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+  /* Normal button */
+  button.btn { font:inherit; padding:7px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  /* Main button (coloured) */
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; }
+  /* Dangerous button (red text) */
+  button.danger { color:var(--bad); }
+  /* Button that cannot be used now */
+  button:disabled { opacity:.5; cursor:default; }
+  /* Grey help text */
+  .hint { color:var(--mute); font-size:13px; }
+  /* Message line at the top of the editor */
+  #msg { margin:8px 0 14px; min-height:20px; font-size:14px; }
+  /* green = good, red = bad */
+  #msg.ok { color:var(--ok); } #msg.bad { color:var(--bad); }
+  /* Table of the captions */
+  table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  /* Its cells */
+  td { padding:4px 4px; vertical-align:middle; }
+  /* Column with the time, column with the "x" */
+  td.t { width:90px; } td.x { width:34px; }
+  /* Input fields fill their cell */
+  td input { width:100%; }
+  /* Preview picture */
+  .preview img { width:100%; image-rendering:auto; border-radius:6px; border:1px solid var(--line); background:#ccc; aspect-ratio: 4/3; }
+  /* Sound player */
+  audio { width:100%; margin:6px 0; }
+  /* Row of buttons */
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  /* Text when nothing is selected */
+  .empty { color:var(--mute); padding:40px 0; }
+  /* Narrow screens: everything below each other */
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } nav { border-right:0; border-bottom:1px solid var(--line);} }
+</style>
+</head>
+<!-- Body: everything that is visible -->
+<body>
+<!-- Top bar: title and a short explanation -->
+<header><h1>AR Museum Guide · Authoring</h1><span>Edit exhibits. Saved changes appear on the handheld after about 5 seconds.</span>
+  <!-- Volume control for the handheld: text ... -->
+  <label class="vol" title="Loudness of the narration on the handheld (VOLUME_PERCENT in settings.conf). The audio player on this page is not affected.">Handheld volume
+    <!-- ... slider from 0 to 100 in steps of 5 (locked until the value is loaded), number, message -->
+    <input type="range" id="vol" min="0" max="100" step="5" disabled><output id="volNum">–</output><span id="volMsg" role="status"></span></label></header>
+<!-- Main part -->
+<main>
+  <!-- Left side -->
+  <nav>
+    <!-- Button "New exhibit" -->
+    <button class="btn primary" id="newBtn" style="width:100%;margin-bottom:10px">+ New exhibit</button>
+    <!-- The list is filled in by loadList() -->
+    <div id="list"></div>
+  </nav>
+  <!-- Right side: the editor, empty at the beginning -->
+  <section id="editor"><div class="empty">Pick an exhibit on the left, or create a new one.</div></section>
+</main>
+
+<!-- Template: the form of the editor. Invisible; showEditor() makes a copy of it. -->
+<template id="tpl">
+  <!-- Line for messages -->
+  <div id="msg"></div>
+  <!-- Two columns -->
+  <div class="grid">
+    <!-- Left column -->
+    <div>
+      <!-- BOX 1: general data -->
+      <fieldset><legend>Exhibit</legend>
+        <!-- Folder name -->
+        <label>Folder name (fixed after creation)</label><input type="text" id="folder" placeholder="e.g. exhibit_20_bronze_drum">
+        <!-- Three fields side by side -->
+        <div class="row">
+          <!-- Marker ID -->
+          <div><label>Marker ID (0–249)</label><input type="number" id="marker_id" min="0" max="249"></div>
+          <!-- Placement: table, wall or automatic -->
+          <div><label>Mount</label><select id="mount"><option value="table">table</option><option value="wall">wall</option><option value="auto">auto</option></select></div>
+          <!-- Colour of the model -->
+          <div><label>Colour</label><input type="color" id="color" style="width:100%;height:36px"></div>
+        </div>
+        <!-- Title -->
+        <label>Title</label><input type="text" id="title" maxlength="60">
+        <!-- Second line -->
+        <label>Info line</label><input type="text" id="info" maxlength="80">
+      </fieldset>
+
+      <!-- BOX 2: 3D model -->
+      <fieldset><legend>3D model</legend>
+        <!-- Information about the current model -->
+        <div class="hint" id="modelState">No model yet.</div>
+        <!-- Choose an .obj file -->
+        <label>Wavefront OBJ file</label><input type="file" id="modelFile" accept=".obj">
+        <!-- Three fields side by side -->
+        <div class="row">
+          <!-- Which direction is "up" in the file -->
+          <div><label>Up axis in the file</label><select id="up"><option value="y">Y (most exports)</option><option value="z">Z</option><option value="-y">−Y (upside down)</option><option value="-z">−Z (upside down)</option></select></div>
+          <!-- Size in millimetres -->
+          <div><label>Size (largest side, mm)</label><input type="number" id="size_mm" min="5" max="500" step="1"></div>
+          <!-- Turning speed -->
+          <div title="0 = use SPIN_DPS from settings.conf"><label>Spin (°/s)</label><input type="number" id="spin_dps" step="1"></div>
+        </div>
+        <!-- Three fields side by side -->
+        <div class="row">
+          <!-- Extra turn -->
+          <div><label>Turn (°)</label><input type="number" id="rotate_deg" step="5"></div>
+          <!-- Shift to the side and forwards -->
+          <div><label>Shift x / y (mm)</label><div style="display:flex;gap:4px"><input type="number" id="off_x"><input type="number" id="off_y"></div></div>
+          <!-- Shift upwards -->
+          <div><label>Lift z (mm)</label><input type="number" id="off_z"></div>
+        </div>
+      </fieldset>
+
+      <!-- BOX 3: sound and captions -->
+      <fieldset><legend>Narration and captions</legend>
+        <!-- Information about the current sound -->
+        <div class="hint" id="audioState">No narration yet.</div>
+        <!-- Choose a sound file -->
+        <label>Audio file (MP3, WAV, M4A, … is converted to AAC)</label><input type="file" id="audioFile" accept="audio/*">
+        <!-- Player, to listen in the browser -->
+        <audio id="player" controls></audio>
+        <!-- Table of the captions, filled by addCue() -->
+        <table id="cues"></table>
+        <!-- Two buttons: -->
+        <div class="actions">
+          <!-- new caption at the current position of the player -->
+          <button class="btn" id="cueNow">+ Caption at current time</button>
+          <!-- new caption at 0 -->
+          <button class="btn" id="cueAdd">+ Caption</button>
+        </div>
+        <!-- Help text -->
+        <div class="hint" style="margin-top:6px">Play the narration, pause where a new sentence starts, press “Caption at current time”, type the text. Double-click a time to jump there.</div>
+      </fieldset>
+    </div>
+
+    <!-- Right column -->
+    <div>
+      <!-- BOX 4: preview -->
+      <fieldset class="preview"><legend>Preview</legend>
+        <!-- The picture -->
+        <img id="prev" alt="">
+        <!-- Button to make a new picture -->
+        <div class="actions"><button class="btn" id="prevBtn">Render preview</button></div>
+        <!-- Help text -->
+        <div class="hint">Rendered by the guide's own renderer on a 50 mm marker, after saving.</div>
+      </fieldset>
+      <!-- BOX 5: marker for printing -->
+      <fieldset><legend>Marker</legend>
+        <!-- Help text -->
+        <div class="hint">Print at 300 dpi so the black square is 50 mm (same as docs/markers_A4.pdf).</div>
+        <!-- Link to the picture of the marker -->
+        <div class="actions"><a id="markerLink" target="_blank"><button class="btn">Printable marker</button></a></div>
+      </fieldset>
+      <!-- Two buttons: -->
+      <div class="actions">
+        <!-- save -->
+        <button class="btn primary" id="saveBtn">Save</button>
+        <!-- delete -->
+        <button class="btn danger" id="delBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- JavaScript: what the page does. "=>" is a short way to write a function, -->
+<!-- "await" means "wait for the answer without blocking the page". -->
+<script>
+// Password from the address (?token=...), if there is one
+const tok = new URLSearchParams(location.search).get('token');
+// q(u): adds the password to an address
+const q = (u) => tok ? u + (u.includes('?') ? '&' : '?') + 'token=' + encodeURIComponent(tok) : u;
+// $(id): short way to get an element of the page by its id
+const $ = (id) => document.getElementById(id);
+// Folder of the exhibit that is being edited
+let current = null;      // folder being edited, null = new
+// Is it a new one?
+let isNew = false;
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION api(method, url, body, type): sends a request to server.py and returns the answer
+// ----------------------------------------------------------------------------------------------------
+async function api(method, url, body, type) {
+  // Send it and wait
+  const r = await fetch(q(url), { method, body, headers: type ? { 'Content-Type': type } : {} });
+  // Read the answer as JSON (empty if that is not possible)
+  const j = await r.json().catch(() => ({}));
+  // The server reported a problem: raise an error with its text
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  // Return the answer
+  return j;
+}
+// msg(text, ok): shows a message at the top of the editor, green or red
+function msg(text, ok = true) { const m = $('msg'); if (!m) return; m.textContent = text; m.className = ok ? 'ok' : 'bad'; }
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION loadList(): fills the list on the left
+// ----------------------------------------------------------------------------------------------------
+async function loadList() {
+  // Ask the server for all exhibits
+  const items = await api('GET', '/api/exhibits');
+  // Empty the list
+  const list = $('list'); list.innerHTML = '';
+  // Sort by marker ID
+  items.sort((a, b) => (a.marker_id ?? 999) - (b.marker_id ?? 999));
+  // For every exhibit:
+  for (const it of items) {
+    // create a button
+    const b = document.createElement('button');
+    // mark it if it is the selected one
+    b.className = 'item' + (it.folder === current ? ' sel' : '');
+    // text: number and title,
+    b.innerHTML = `<span class="id">#${it.marker_id ?? '?'}</span>${escapeHtml(it.title || it.folder)}` +
+      // a note sign if it has a sound, an error text if there is a problem
+      (it.has_audio ? ' ♪' : '') + (it.ok ? '' : `<span class="warn">${escapeHtml(it.error || 'problem')}</span>`);
+    // a click opens it
+    b.onclick = () => open(it.folder);
+    // put it into the list
+    list.appendChild(b);
+  }
+  // Return the exhibits
+  return items;
+}
+// escapeHtml(s): makes special characters harmless, so that a title cannot contain HTML commands
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+// hex(c): colour as three numbers 0..1 -> "#rrggbb"
+const hex = (c) => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+// unhex(h): the way back
+const unhex = (h) => [1, 3, 5].map(i => +(parseInt(h.substr(i, 2), 16) / 255).toFixed(3));
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION showEditor(): shows an empty form and connects its buttons
+// ----------------------------------------------------------------------------------------------------
+function showEditor() {
+  // Clear the right side and put a copy of the template there
+  const ed = $('editor'); ed.innerHTML = ''; ed.appendChild($('tpl').content.cloneNode(true));
+  // 3D model chosen: upload it
+  $('modelFile').onchange = uploadModel;
+  // Sound chosen: upload it
+  $('audioFile').onchange = uploadAudio;
+  // New caption at the current time of the player
+  $('cueNow').onclick = () => addCue($('player').currentTime || 0, '', true);
+  // New caption at 0
+  $('cueAdd').onclick = () => addCue(0, '', true);
+  // Button "Save"
+  $('saveBtn').onclick = save;
+  // Button "Delete"
+  $('delBtn').onclick = del;
+  // Button "Render preview"
+  $('prevBtn').onclick = preview;
+  // When the marker ID is changed, change the link to the printable marker too
+  $('marker_id').oninput = () => $('markerLink').href = q('/api/marker/' + ($('marker_id').value || 0) + '.png');
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION fill(m): writes the values of a manifest into the form ("??" and "||" = use this if there is no value)
+// ----------------------------------------------------------------------------------------------------
+function fill(m) {
+  // marker ID, title, second line
+  $('marker_id').value = m.marker_id ?? ''; $('title').value = m.title || ''; $('info').value = m.info || '';
+  // placement, up direction, size
+  $('mount').value = m.mount || 'table'; $('up').value = m.up || 'y'; $('size_mm').value = m.size_mm ?? 50;
+  // speed, turn
+  $('spin_dps').value = m.spin_dps ?? 0; $('rotate_deg').value = m.rotate_deg ?? 0;
+  // the three shifts
+  const o = m.offset_mm || [0, 0, 0]; $('off_x').value = o[0]; $('off_y').value = o[1]; $('off_z').value = o[2];
+  // colour
+  $('color').value = hex(m.color || [0.8, 0.8, 0.8]);
+  // captions: remove the old ones, add those of this exhibit
+  $('cues').innerHTML = ''; (m.cues || []).forEach(c => addCue(c.t, c.text));
+  // link to the printable marker
+  $('markerLink').href = q('/api/marker/' + (m.marker_id ?? 0) + '.png');
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION open(folder): opens an exhibit in the editor
+// ----------------------------------------------------------------------------------------------------
+async function open(folder) {
+  // Empty form; remember which one it is
+  showEditor(); current = folder; isNew = false;
+  // Ask the server for its manifest
+  const m = await api('GET', '/api/exhibit/' + folder);
+  // The folder name can no longer be changed
+  $('folder').value = folder; $('folder').disabled = true;
+  // Fill in the form
+  fill(m);
+  // Information about the model
+  $('modelState').textContent = 'Model: model.obj (upload a new file to replace it).';
+  // Is there a sound?
+  if (m.narration) {
+    // Give it to the player ("v=time" = do not use an old copy)
+    $('player').src = q(`/api/exhibit/${folder}/narration.m4a?v=${Date.now()}`);
+    // Show its length
+    $('audioState').textContent = `Narration: ${m._duration ? m._duration.toFixed(1) + ' s' : 'present'}` +
+      // and a remark, if there is one
+      (m.narration_note ? ' — ' + m.narration_note : '');
+  }
+  // Load the preview picture
+  $('prev').src = q(`/api/exhibit/${folder}/preview.jpg?v=${Date.now()}`);
+  // Refresh the list, to mark the selected one
+  loadList();
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION newExhibit(): empty form for a new exhibit
+// ----------------------------------------------------------------------------------------------------
+function newExhibit() {
+  // Empty form, no folder yet
+  showEditor(); current = null; isNew = true;
+  // Useful start values
+  fill({ mount: 'table', up: 'y', size_mm: 50, spin_dps: 0, color: [0.8, 0.6, 0.3] });
+  // Nothing to delete or to preview yet
+  $('delBtn').disabled = true; $('prevBtn').disabled = true;
+  // Tell the user what to do
+  msg('New exhibit: choose a folder name and marker ID, upload a model, then Save.');
+  // Refresh the list
+  loadList();
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION addCue(t, text, focus): adds one row to the table of the captions
+// ----------------------------------------------------------------------------------------------------
+function addCue(t, text, focus) {
+  // New table row
+  const tr = document.createElement('tr');
+  // Its content: field for the time, field for the text, button to remove it
+  tr.innerHTML = `<td class="t"><input type="number" step="0.1" min="0" value="${(+t).toFixed(1)}" title="seconds; click the label to jump"></td>
+    <td><input type="text" maxlength="200"></td><td class="x"><button class="btn" title="remove">×</button></td>`;
+  // Fill in the text
+  tr.querySelector('td input[type=text]').value = text;
+  // "x" removes the row
+  tr.querySelector('.x button').onclick = () => tr.remove();
+  // Double click on the time: the player jumps there and plays
+  tr.querySelector('.t input').ondblclick = (e) => { const p = $('player'); p.currentTime = +e.target.value; p.play(); };
+  // Add the row to the table
+  $('cues').appendChild(tr);
+  // New row: put the cursor into the text field
+  if (focus) tr.querySelector('td input[type=text]').focus();
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION folderName(): reads and checks the folder name
+// ----------------------------------------------------------------------------------------------------
+function folderName() {
+  // Current exhibit, or the typed name, in small letters
+  const f = (current || $('folder').value || '').trim().toLowerCase();
+  // Same rule as in server.py; otherwise an error
+  if (!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(f)) throw new Error('Folder name: lowercase letters, digits, - and _ only.');
+  // Return it
+  return f;
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION uploadModel(): sends the chosen 3D model to the server
+// ----------------------------------------------------------------------------------------------------
+async function uploadModel() {
+  // Try:
+  try {
+    // the chosen file; nothing chosen = stop
+    const f = $('modelFile').files[0]; if (!f) return;
+    // folder name
+    const folder = folderName();
+    // tell the user
+    msg('Uploading model…');
+    // send the file and wait; the server checks it
+    const r = await api('PUT', `/api/exhibit/${folder}/model?up=${$('up').value}`, f, 'application/octet-stream');
+    // from now on the folder name is fixed
+    current = folder; $('folder').disabled = true;
+    // show the name and the number of triangles
+    $('modelState').textContent = `Model: ${f.name}, ${r.triangles} triangles.`;
+    // tell the user
+    msg('Model uploaded. Save to apply.');
+  // Error: show it in red
+  } catch (e) { msg(e.message, false); }
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION uploadAudio(): sends the chosen sound to the server, which converts it
+// ----------------------------------------------------------------------------------------------------
+async function uploadAudio() {
+  // Try:
+  try {
+    // the chosen file; nothing chosen = stop
+    const f = $('audioFile').files[0]; if (!f) return;
+    // folder name
+    const folder = folderName();
+    // tell the user
+    msg('Uploading and converting audio…');
+    // send the file and wait
+    const r = await api('PUT', `/api/exhibit/${folder}/audio`, f, 'application/octet-stream');
+    // from now on the folder name is fixed
+    current = folder; $('folder').disabled = true;
+    // give the converted sound to the player
+    $('player').src = q(`/api/exhibit/${folder}/narration.m4a?v=${Date.now()}`);
+    // show its length
+    $('audioState').textContent = `Narration: ${f.name}, ${r.duration ? r.duration.toFixed(1) + ' s' : ''} (AAC).`;
+    // tell the user
+    msg('Audio uploaded. Add captions, then Save.');
+  // Error: show it in red
+  } catch (e) { msg(e.message, false); }
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION collect(): reads the whole form and makes a manifest from it
+// ----------------------------------------------------------------------------------------------------
+function collect() {
+  // Captions: from every row of the table ...
+  const cues = [...$('cues').querySelectorAll('tr')].map(tr => ({
+    // ... time and text ...
+    t: +tr.querySelector('.t input').value, text: tr.querySelector('td input[type=text]').value
+  // ... without the empty ones
+  })).filter(c => c.text.trim());
+  // All fields together ("+" turns text into a number)
+  return {
+    // marker, title, second line, placement
+    marker_id: +$('marker_id').value, title: $('title').value, info: $('info').value, mount: $('mount').value,
+    // up direction, size, speed, turn
+    up: $('up').value, size_mm: +$('size_mm').value, spin_dps: +$('spin_dps').value, rotate_deg: +$('rotate_deg').value,
+    // shift
+    offset_mm: [+$('off_x').value || 0, +$('off_y').value || 0, +$('off_z').value || 0],
+    // colour and captions
+    color: unhex($('color').value), cues
+  };
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION save(): button "Save"
+// ----------------------------------------------------------------------------------------------------
+async function save() {
+  // Try:
+  try {
+    // folder name
+    const folder = folderName();
+    // send the form to the server
+    const r = await api('PUT', '/api/exhibit/' + folder, JSON.stringify(collect()), 'application/json');
+    // now it is an existing exhibit
+    current = folder; isNew = false; $('folder').disabled = true;
+    // show the captions as the server saved them (sorted)
+    $('cues').innerHTML = ''; r.manifest.cues.forEach(c => addCue(c.t, c.text));
+    // Delete and preview are possible now
+    $('delBtn').disabled = false; $('prevBtn').disabled = false;
+    // tell the user
+    msg('Saved. The guide reloads it now.');
+    // refresh the list and the preview picture
+    loadList(); preview();
+  // Error: show it in red
+  } catch (e) { msg(e.message, false); }
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION preview(): loads a new preview picture
+// ----------------------------------------------------------------------------------------------------
+async function preview() {
+  // Not saved yet: nothing to show
+  if (!current) return;
+  // The server draws it when the picture is requested
+  $('prev').src = q(`/api/exhibit/${current}/preview.jpg?v=${Date.now()}`);
+}
+
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION del(): button "Delete"
+// ----------------------------------------------------------------------------------------------------
+async function del() {
+  // Ask first; "Cancel" = stop
+  if (!current || !confirm(`Delete "${current}"? It is moved to content/.trash and can be restored from there.`)) return;
+  // Delete it on the server, clear the editor, refresh the list
+  try { await api('DELETE', '/api/exhibit/' + current); current = null; $('editor').innerHTML = '<div class="empty">Deleted (moved to content/.trash).</div>'; loadList(); }
+  // Error: show it in red
+  catch (e) { msg(e.message, false); }
+}
+
+// ---- volume of the handheld (settings.conf); the guide follows about 2 s after the slider is released
+// volState(text, ok): message beside the slider
+function volState(text, ok = true) { $('volMsg').textContent = text; $('volMsg').className = ok ? '' : 'bad'; }
+// showVol(v): puts the slider and the number to v
+function showVol(v) { $('vol').value = v; $('volNum').textContent = Math.round(v) + ' %'; }
+// ----------------------------------------------------------------------------------------------------
+// FUNCTION loadVol(): asks the server for the current loudness
+// ----------------------------------------------------------------------------------------------------
+async function loadVol() {
+  // Show it and unlock the slider
+  try { showVol((await api('GET', '/api/volume')).volume); $('vol').disabled = false; }
+  // Error: say "not available"
+  catch (e) { volState('not available', false); }
+}
+// While the slider is moved: only change the number
+$('vol').oninput = () => { $('volNum').textContent = $('vol').value + ' %'; volState(''); };
+// When it is released:
+$('vol').onchange = async () => {
+  // send the new value to the server and show "saved"
+  try { showVol((await api('PUT', '/api/volume', JSON.stringify({ volume: +$('vol').value }), 'application/json')).volume); volState('saved'); }
+  // Error: show it in red
+  catch (e) { volState(e.message, false); }
+};
+
+// The button "New exhibit"
+$('newBtn').onclick = newExhibit;
+// At the start of the page: load the loudness
+loadVol();
+// and the list of the exhibits
+loadList();
+</script>
+</body>
+</html>

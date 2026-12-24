@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="940" height="540" fill="#fff"/>
+<text x="470" y="30" text-anchor="middle" font-size="20" font-weight="bold">Narration state machine (renderer/narration.py, Guide.update)</text>
+<g stroke="#333" stroke-width="1.5">
+<rect x="30" y="250" width="120" height="56" rx="28" fill="#eee"/>
+<rect x="250" y="250" width="140" height="56" rx="28" fill="#fff6e0"/>
+<rect x="500" y="250" width="140" height="56" rx="28" fill="#e8f7ec"/>
+<rect x="760" y="120" width="150" height="56" rx="28" fill="#fde8e8"/>
+<rect x="760" y="380" width="150" height="56" rx="28" fill="#e8f1fb"/>
+</g>
+<g text-anchor="middle" font-weight="bold"><text x="90" y="283">IDLE</text><text x="320" y="283">TRACKING</text><text x="570" y="283">PLAYING</text><text x="835" y="153">LOST (paused)</text><text x="835" y="413">DONE</text></g>
+<g stroke="#444" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M150,278 L248,278"/>
+<path d="M390,278 L498,278"/>
+<path d="M610,250 C640,170 700,150 758,145"/>
+<path d="M760,165 C700,190 660,220 640,255"/>
+<path d="M800,120 C760,80 420,80 340,248"/>
+<path d="M835,120 C835,50 90,50 90,248"/>
+<path d="M610,306 C650,390 700,405 758,408"/>
+<path d="M835,436 C835,500 90,500 90,308"/>
+</g>
+<g font-size="13" fill="#222">
+<text x="160" y="268">exhibit in view</text>
+<text x="400" y="268">0.4 s dwell →</text>
+<text x="400" y="326">play, or resume</text><text x="400" y="342">saved position</text>
+<text x="560" y="175">not seen &gt; 1 s</text><text x="560" y="191">→ pause</text>
+<text x="700" y="225">seen again</text><text x="700" y="241">→ resume</text>
+<text x="415" y="205">other exhibit → switch,</text><text x="415" y="221">keep position 20 s</text>
+<text x="380" y="68">lost &gt; 20 s → forget position</text>
+<text x="622" y="385" text-anchor="end">audio ended</text>
+<text x="330" y="485">away &gt; 3 s → next look replays</text>
+</g>
+<text x="30" y="528" font-size="12" fill="#555">Target = nearest visible exhibit with narration. While PLAYING/LOST the captions read the audio position.</text>
+</svg>

@@ -7,9 +7,11 @@
 > 3. Section 13 lists corrections to earlier weekly reports (Week 1, Week 3). Use the corrected facts.
 > 4. Personal contributions (who did what) are not recorded here; ask the team.
 >
+> **Later work (2026-12-10: 60 fps, calibration, per-exhibit 3D content) is recorded separately in `docs/REPORT_PERIOD_2.md`.** **Period 3 (2026-12-20: narration, authoring tool, 30 fps cap, latency and performance) is in `docs/REPORT_PERIOD_3.md`.**
+>
 > Course: Embedded Multimedia Systems, semester 20261. Project #13.
 > Team: Tran Gia Huy (20233853), Nguyen Le Trung Hieu (20233849), Nguyen Dinh Hoang Ha (20233847).
-> Date of this record: 2026-12-09. Code folder on the device: `~/ar-museum-guide/` on the Raspberry Pi (`pi4`).
+> Date of this record: 2026-12-09. Code folder on the device: `~/ar-museum-guide/` on the Raspberry Pi (`pi4`). Fixed addresses: wifi 192.168.1.253 (main), cable 192.168.1.252.
 
 ---
 
@@ -37,14 +39,14 @@ Preliminary grading rubric: Innovation & Creativity 15 %, Technical Depth 20 %, 
 |---|---|
 | Pi set-up, camera, libraries | **Done** |
 | WP1 marker detection | **Done**, measured |
-| WP1 pose estimation + smoothing | **Done**, measured (camera model is a datasheet estimate; real calibration code ready but not run) |
-| WP2 OpenGL ES 3D overlay | **Done**; exhibit OBJ models + cue-driven animation **written, not yet run on the Pi** |
-| Screen (2.8" SPI TFT) | **Done**: own driver, 35–38 fps AR on the screen |
+| WP1 pose estimation + smoothing | **Done**, measured; **camera calibrated** (RMS 0.85 px) |
+| WP2 OpenGL ES 3D overlay | **Done**: per-exhibit 3D models from content packages (3 generated examples); real exhibit models not yet |
+| Screen (2.8" SPI TFT) | **Done**: own driver, viewport 60 fps, AR 38–42 fps on the screen |
 | Camera viewport + on-screen stats | **Done** |
 | Boot behaviour (viewport starts at power-on) | **Done** |
-| WP3 narration player + audio sync | **Code written** (3.5 mm jack, audio clock, state machine; logic unit-tested), not yet measured on the Pi (docs/WP3_GUIDE.md) |
-| WP3 content packages + authoring tool | **Code written**: package format, 3 sample exhibits, web authoring tool (API tested on a PC) |
-| Buttons (instead of touch) | **Code written** (4 GPIO buttons), not yet wired |
+| WP3 narration player + audio sync | **Not started** (next step, step 4) |
+| WP3 content packages + authoring tool | **Partly**: package format + loader + example generator + preview done; authoring tool not yet |
+| Buttons (instead of touch) | **Not started** |
 | Handheld enclosure, battery | **Not started** |
 
 ---
@@ -187,7 +189,7 @@ IDLE → TRACKING (marker seen) → PLAYING (narration for that marker ID) → L
 
 **Pose.**
 - Per marker: the 4 corners in the marker frame are (±s/2, ±s/2, 0); `cv2.solvePnP(..., flags=SOLVEPNP_IPPE_SQUARE)` gives rotation `rvec` and translation `tvec` (camera frame).
-- Marker side length `s` is a parameter (`--marker-mm`, default 30 mm; the real size is not measured yet). Distances scale linearly with it; the drawing on screen does not depend on it.
+- Marker side length `s` is a parameter (`--marker-mm`, default 30 mm; **measured: 30 mm** on the A4 print). Distances scale linearly with it; the drawing on screen does not depend on it.
 
 **Smoothing (`PoseFilter`).**
 - Position: exponential filter, α = 0.35.
@@ -196,13 +198,15 @@ IDLE → TRACKING (marker seen) → PLAYING (narration for that marker ID) → L
 
 **Camera model.**
 - Currently a **datasheet estimate**: OV5647 focal length 3.6 mm, pixel 1.4 µm, 640×480 mode = 2560×1920 area scaled by 4 → effective pixel 5.6 µm → fx = fy = 642.9 px, principal point (320, 240), no distortion, horizontal FOV ≈ 52.9°.
-- Real calibration is implemented (`calib/capture_calib.py` + `calib/calibrate.py`): the printed 5×7 sheet is used as an ArUco GridBoard; capture saves only sharp, diverse views (≥10 markers, Laplacian sharpness threshold, pose-diversity descriptor); calibration searches the unknown gap/marker ratio by minimum reprojection error. **Not run yet**, because it needs someone to move the sheet in front of the camera for about 2 minutes.
+- **Calibrated on 2026-12-10** (`calib/capture_calib.py` + `calib/calibrate.py`): the printed 5×7 sheet (A4, 30 mm markers, taped flat to a wall) is used as an ArUco GridBoard, and the handheld is moved around it. Capture saves only sharp, diverse views (≥10 markers, Laplacian sharpness threshold, pose-diversity descriptor) and guides the user on the TFT (live view, n/25 counter, tips, green flash). 25 views in 53 s. The unknown gap/marker ratio is found by minimum reprojection error (0.266).
+- Result (k3 fixed at 0, because the full model over-fitted with k3 = −10.3): **RMS 0.851 px**, fx = 686.9, fy = 688.9, cx = 326.0, cy = 232.5, dist = [0.296, −0.404, 0.001, −0.002, 0], FOV 50.0° × 38.4°. The datasheet focal length was ~7 % too small.
+- The datasheet estimate below was used before calibration:
 
 ### 6.3 Screen: own ILI9341 SPI driver (`renderer/tft_spi.py`)
 - The kernel `fbtft` driver (`dtoverlay=fbtft,...ili9341...`) worked electrically but showed the image transposed/mirrored with an undrawn strip for every `rotate` value, because its pairing of MADCTL (memory access control register) and address window does not match this module's glass.
 - Replaced by a user-space driver (~150 lines): reset + ILI9341 init sequence, MADCTL, column/page address window, RGB565 pixels over `/dev/spidev0.0`; DC and RESET toggled through `/dev/gpiomem` (no root at run time).
 - **Orientation found experimentally** with `renderer/tft_orient_test.py`, which showed 16 combinations (8 MADCTL values × 2 window sizes) with a numbered test picture. Result: **MADCTL = 0x60** (MX | MV, RGB order) and window **240×320**, plus a vertical flip and 90° turn of our landscape image, which equals **one transpose**. The test picture showed that 0xE8 filled the screen but was mirrored with red/blue swapped; flipping one axis bit and the BGR bit fixed both.
-- **SPI clock 62.5 MHz** (core clock 500 MHz / 8). One full 320×240 frame = 153,600 bytes = **20.5 ms → 48.9 fps** raw. Per-transfer overhead measured at ~0.02 ms (spidev buffer 4096 bytes → 38 transfers per frame).
+- **SPI clock 83.3 MHz** (core clock 500 MHz / 6), raised from 62.5 MHz on 2026-12-10, see 7.5. At 62.5 MHz: One full 320×240 frame = 153,600 bytes = **20.5 ms → 48.9 fps** raw. Per-transfer overhead measured at ~0.02 ms (spidev buffer 4096 bytes → 38 transfers per frame).
 - Fast path from the GPU: the GL read-back (RGBA, rows bottom-up) is turned straight into panel order: `rot90cw(bottom-up) == transpose(top-down)`, then `cvtColor(RGBA→RGB565)` and a byte swap (big-endian on the wire). No separate flip or BGR step.
 - **Display process (`TFTProcess`):** the SPI writes run in a separate process pinned to its own CPU core (`os.sched_setaffinity`); the main process hands over each frame through a pipe when the display process says "ready". This overlaps the SPI transfer of frame N with rendering frame N+1. The child closes the inherited parent pipe end and also checks its parent PID, so it exits if the main program dies (bug found and fixed while testing the boot auto-restart).
 
@@ -219,6 +223,14 @@ IDLE → TRACKING (marker seen) → PLAYING (narration for that marker ID) → L
   - Matrices are uploaded transposed (NumPy row-major → GL column-major)
 - **Turned view:** for the 90° camera turn, the tracker still uses the original image and K. Only rendering is turned: `K_view` (turned, cropped, scaled intrinsics) and marker poses multiplied by the in-plane rotation `Rz`. Verified numerically for 0/90/180/270°: the projected point and the drawn point agree within **0.3 px**.
 - Lighting: simple two-sided Lambert in view space (ambient 0.35 + diffuse 0.65).
+
+### 6.4b Exhibit content packages (`renderer/content.py`, `authoring/make_examples.py`)
+- One folder per exhibit in `content/`: `manifest.json` + a Wavefront OBJ model. Manifest fields: `marker_id`, `title`, `info`, `model`, `up` (y or z), `size_mm` (largest dimension), `mount` (wall: the model stands up along the marker's y axis and touches the wall; table: it stands out of the marker), `offset_mm`, `rotate_deg`, `spin_dps`, `color`, `narration` (reserved for step 4).
+- Loader: minimal OBJ reader (vertices, normals, polygons → triangles, flat normals if none), converts to z-up and normalises (largest dimension 1, centred, base at 0). A broken package is reported and skipped, never stops the guide. Duplicate marker IDs are rejected.
+- Renderer: each exhibit's model is uploaded to the GPU once; markers with a package get their model (lit, coloured, optional slow spin) and a thin frame on the marker; others are ignored (or get the placeholder with `--show-unknown`). Only markers with a package are pose-estimated, which saves tracker time.
+- 2D: name tag above each model (projected anchor point; overlapping tags stack upward) and an info bar for the nearest exhibit (ID, title, info, distance in cm), the place where step 4's captions will appear.
+- Examples generated in code: marker 10 Ceramic Vase (lathe profile, 864 triangles, 40 mm), 11 Stone Column (fluted shaft, 1560 triangles, 45 mm), 12 Step Pyramid (stacked blocks, 84 triangles, 35 mm).
+- `renderer/content_preview.py` renders all packages on synthetic wall markers without the camera (for checking new content).
 
 ### 6.5 On-screen display (`renderer/osd.py`)
 One status line at the top of the screen, updated every second by a background thread, read from cheap kernel files:
@@ -272,6 +284,15 @@ One status line at the top of the screen, updated every second by a background t
 | + 90° camera turn + on-screen stats | **38.1** | camera 59 fps, tracker 47 Hz, CPU 74 %, 63 °C, 1.8 GHz |
 | Viewport with stats in its own display process | 35.2 average | dips to ~30 when the CPU clocks down to 1.0 GHz at low load (SPI write then 27 ms) |
 
+### 7.5 Reaching 60 fps (2026-12-10)
+| Item | Result |
+|---|---|
+| Camera driver limit (OV5647, 640x480) | 62.5 fps max; asking 90/120 fps still gives 62.9 fps |
+| SPI bus time per frame | 62.5 MHz: 20.6 ms (49 fps) · 83.3 MHz: 15.7 ms (64 fps) · 125 MHz: 10.8 ms (93 fps, not tried on the panel) |
+| Viewport at 83.3 MHz, CPU clock dropping to 1100 MHz (`ondemand` governor) | ~40 fps |
+| Viewport at 83.3 MHz + `performance` governor (CPU fixed at 1800 MHz) | **60.1 fps = camera rate**, CPU 18 %, 47 °C with fan |
+| Fan added: AR view 60 s | 48 → 52 °C (63 °C before, at higher CPU load) |
+
 Thermal: 48–64 °C under these loads, no thermal throttling observed. A reported drop to "23–24 fps" was investigated with the on-screen stats: not thermal (52 °C, 1.8 GHz); it was the viewport running the SPI output in its main process, and was fixed by the display process.
 
 ---
@@ -303,7 +324,7 @@ At boot the camera viewport starts automatically. **Stop it before running anyth
 |---|---|
 | Handheld AR view on the TFT | `python3 renderer/ar_tft.py --seconds 300` |
 | Camera viewport on the TFT | `python3 renderer/viewport.py --seconds 300` |
-| AR view in a browser (no screen) | `python3 renderer/ar_live.py --seconds 120`, then open `http://pi4.local:8080/` |
+| AR view in a browser (no screen) | `python3 renderer/ar_live.py --seconds 120`, then open `http://192.168.1.253:8080/` |
 | Detection test (headless) | `python3 tracker/detect_live.py --dict 6X6_250 --seconds 15` |
 | Pose test (headless) | `python3 tracker/pose_live.py --marker-mm 30 --seconds 15` |
 | Calibration | `python3 calib/capture_calib.py` (move the sheet ~2 min), then `python3 calib/calibrate.py` |
@@ -339,10 +360,10 @@ At boot the camera viewport starts automatically. **Stop it before running anyth
 
 ## 12. Not done / limitations (do not report as finished)
 - No audio narration yet; no AAC playback tested; no speaker connected and tested.
-- No content packages, no authoring tool.
-- No real 3D exhibit models; the overlay is a placeholder box + pin.
-- Camera calibration not run (camera model is a datasheet estimate). Overlay may be slightly off near image edges.
-- Marker size not measured (assumed 30 mm), so printed distances in cm are not real-world accurate.
+- No authoring tool yet (packages are edited by hand / generated by a script).
+- No real 3D exhibit models: the three examples (vase, column, pyramid) are generated shapes.
+- Per-exhibit content has been verified with a camera-free render (`tests/content_preview.jpg`); the live test on the printed sheet is pending.
+- Calibration views were mostly in the middle of the picture; a re-run with more views at the image edges could refine the lens distortion.
 - Detection range and tilt limits not measured systematically.
 - No touch input; no buttons yet.
 - No enclosure, no battery; device is a desk set-up.

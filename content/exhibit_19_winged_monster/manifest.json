@@ -1,0 +1,48 @@
+{
+  "marker_id": 19,
+  "title": "Kneeling Winged Monster",
+  "info": "Limestone, 550-577",
+  "model": "model.obj",
+  "up": "y",
+  "size_mm": 75,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.66,
+    0.6,
+    0.5
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This kneeling winged monster is carved from limestone."
+    },
+    {
+      "t": 4.18,
+      "text": "It dates from between 550 and 577, in the Period of Division."
+    },
+    {
+      "t": 11.73,
+      "text": "It was a gift of Charles Lang Freer to the Freer Gallery of Art."
+    }
+  ],
+  "narration_script": [
+    "This kneeling winged monster is carved from limestone.",
+    "It dates from between 550 and 577, in the Period of Division.",
+    "It was a gift of Charles Lang Freer to the Freer Gallery of Art."
+  ],
+  "source": {
+    "collection": "Smithsonian 3D Digitization (3d.si.edu)",
+    "license": "CC0 (public domain)",
+    "url": "https://3d.si.edu/",
+    "museum": "Freer Gallery of Art, Smithsonian (F1916.345)"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

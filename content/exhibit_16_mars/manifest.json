@@ -1,0 +1,48 @@
+{
+  "marker_id": 16,
+  "title": "Mars",
+  "info": "John Bacon, 18th century",
+  "model": "model.obj",
+  "up": "-y",
+  "size_mm": 90,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.88,
+    0.86,
+    0.82
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This figure shows Mars, the Roman god of war."
+    },
+    {
+      "t": 4.27,
+      "text": "It was made by the English sculptor John Bacon in the eighteenth century."
+    },
+    {
+      "t": 9.34,
+      "text": "It is kept at The Usher Gallery in Lincoln."
+    }
+  ],
+  "narration_script": [
+    "This figure shows Mars, the Roman god of war.",
+    "It was made by the English sculptor John Bacon in the eighteenth century.",
+    "It is kept at The Usher Gallery in Lincoln."
+  ],
+  "source": {
+    "collection": "Lincoln 3D Scans / threedscans.com (Oliver Laric)",
+    "license": "no copyright restrictions (lincoln3dscans.co.uk/info)",
+    "url": "https://threedscans.com/lincoln/mars/",
+    "museum": "The Usher Gallery, Lincoln"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

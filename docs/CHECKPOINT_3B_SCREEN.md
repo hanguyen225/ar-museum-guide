@@ -40,3 +40,24 @@ Final per-frame times (main loop): resize 1.7 ms, render 5.3 ms, hand-off to dis
 - AR view with turn + OSD: **38 fps** screen, camera 59 fps, tracker 47 Hz, CPU 74 %, 63 °C, 1.8 GHz.
 - Observation: at low load the CPU governor drops to 1.0 GHz and the SPI write slows from 20 to 27 ms (viewport dips to ~30 fps). Optional fix (sudo): `performance` governor.
 - The "23–24 fps" seen before was **not** thermal: 52 °C, 1.8 GHz, no current throttling flags.
+
+## Update: 60 fps (2026-12-10)
+- Research: the OV5647 driver offers 640x480 at max **62.5 fps** (asking 90 or 120 fps still gives 62.9). The screen is limited by the SPI wire: 153,600 bytes per frame.
+- SPI clock steps (core 500 MHz / even divider), measured bus time per frame: 62.5 MHz 20.6 ms (49 fps) · **83.3 MHz 15.7 ms (64 fps)** · 125 MHz 10.8 ms (93 fps, not tried on the panel).
+- **83.3 MHz is now the default** (`TFT_SPI_HZ`); the panel shows a clean picture.
+- The default CPU governor (`ondemand`) dropped to 1100 MHz at the viewport's light load → 40 fps. `scripts/set_performance.sh` (sudo, once) installs `cpu-performance.service` → CPU stays at 1800 MHz.
+- Result: **viewport 60.1 fps = camera rate**, show() 10.6 ms, CPU 18 %, 47 °C (with fan).
+- Possible tearing above ~40 fps: the module has no TE (sync) pin.
+
+## Fan and power (2026-12-10)
+- Fan added. AR view 60 s: 48 → 52 °C (earlier without fan: 63 °C, at higher CPU load).
+- Status bar line 2: CPU core voltage + supply status (Pi's under-voltage alarm). The Pi 4 has no current sensor, so amps can't be shown.
+- `throttled=0x50000`: under-voltage has happened since boot (not continuous).
+
+## Camera calibration (2026-12-10)
+- Printed 5×7 sheet (A4, markers **30 mm**, measured) taped flat to a wall; the handheld was moved around it. `calib/capture_calib.py` now shows the live view, a "n/25" counter, a tip line and a green flash per saved view on the TFT.
+- **25 views in 53 s**, all usable. Gap/marker ratio found automatically: 0.266 (≈ 8 mm gaps).
+- Full lens model (k1,k2,p1,p2,k3): RMS 0.851 px but k3 = −10.3 (over-fitted; views mostly central). **Used: k3 fixed at 0** (new default in `calibrate.py`, `--full-model` for the other): **RMS 0.851 px**, fx = 686.9, fy = 688.9, cx = 326.0, cy = 232.5, dist = [0.296, −0.404, 0.001, −0.002, 0], FOV 50.0° × 38.4°, distortion ≈ 18–22 px at the image corners.
+- Compared with the datasheet estimate (fx = fy = 642.9, no distortion): focal length was **~7 % too small**, so distances were ~7 % short and the overlay drifted towards the edges.
+- AR view with the calibrated camera: boxes sit on the markers (`tests/ar_tft.jpg`). Old file kept as `calib/camera_before_calib.yaml`.
+- AR speed with 4 markers drawn: 39.9 fps (tracker 36.6 Hz, render 14 ms); 52 fps with no markers. `--max-markers 4` draws the 4 largest markers.

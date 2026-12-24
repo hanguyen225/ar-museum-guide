@@ -1,0 +1,52 @@
+{
+  "marker_id": 21,
+  "title": "Blue and White Vase",
+  "info": "Glazed ceramic",
+  "model": "model.obj",
+  "up": "z",
+  "size_mm": 75,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.35,
+    0.55,
+    1.0
+  ],
+  "narration": "narration.m4a",
+  "cues": [
+    {
+      "t": 0.3,
+      "text": "This is a blue and white ceramic vase, shaped on a potter's wheel."
+    },
+    {
+      "t": 5.804,
+      "text": "The blue patterns were painted with cobalt under a clear glaze, then fired in a kiln."
+    },
+    {
+      "t": 12.442,
+      "text": "Chu Dau ceramics from the fifteenth century, made in this style, were traded across Asia."
+    },
+    {
+      "t": 20.246,
+      "text": "Press replay to hear this again, or point the guide at the next exhibit."
+    }
+  ],
+  "narration_script": [
+    "This is a blue and white ceramic vase, shaped on a potter's wheel.",
+    "The blue patterns were painted with cobalt under a clear glaze, then fired in a kiln.",
+    "Chu Dau ceramics from the fifteenth century, made in this style, were traded across Asia.",
+    "Press replay to hear this again, or point the guide at the next exhibit."
+  ],
+  "source": {
+    "author": "Tran Gia Huy (team member), WP3 sample exhibit",
+    "model": "procedural (made in code)",
+    "original": "github ar-museum-guide content/ceramic_vase (marker 3, 30 mm)"
+  },
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording"
+}

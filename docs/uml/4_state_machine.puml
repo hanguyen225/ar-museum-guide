@@ -1,0 +1,56 @@
+@startuml
+' ====================================================================================================
+' FILE: docs/uml/4_state_machine.puml  -  STATE DIAGRAM: when does the voice start, pause, continue and stop?
+' The narration is always in exactly one of these states:
+'   IDLE waiting   TRACKING sees a marker   PLAYING   LOST marker gone, paused   HELD paused with the button   DONE
+' A --> B : reason / action   means: go from A to B for this reason, and do this action
+' ====================================================================================================
+' AR Museum Guide - narration state machine (renderer/narration.py, class Guide)
+' DWELL 0.4 s, GRACE 1.0 s, FORGET 20 s, REPLAY_GAP 3 s
+' Look: no shadows
+skinparam shadowing false
+' Look: no empty boxes
+hide empty description
+' At the start: waiting
+[*] --> IDLE
+' A marker with an exhibit is seen
+IDLE --> TRACKING : exhibit with narration\nin view
+' It was only a short look
+TRACKING --> IDLE : out of view\nbefore 0.4 s
+' Another exhibit is nearer: start counting again
+TRACKING --> TRACKING : nearer exhibit\n(restart dwell)
+' Seen for 0.4 seconds: start
+TRACKING --> PLAYING : in view >= 0.4 s /\nplay(from saved position or 0)
+' The voice has reached its end
+PLAYING --> DONE : narration ended
+' The marker is gone for more than 1 second: pause
+PLAYING --> LOST : out of view > 1 s /\npause()
+' Pause button
+PLAYING --> HELD : PAUSE button /\npause()
+' Seen again: continue
+LOST --> PLAYING : back in view /\nresume()
+' Pause button while the marker is gone
+LOST --> HELD : PAUSE button
+' Another exhibit is seen
+LOST --> TRACKING : other exhibit in view /\nsave position, stop()
+' Gone for more than 20 seconds: forget it
+LOST --> IDLE : gone > 20 s /\nforget position, stop()
+' Pause button again: continue
+HELD --> PLAYING : PAUSE button /\nresume()
+' Held, but the visitor has gone to another exhibit
+HELD --> TRACKING : out of view > 1 s and\nother exhibit in view /\nsave position, stop()
+' Finished, and another exhibit is seen
+DONE --> TRACKING : other exhibit in view /\nstop()
+' Finished, and the visitor has gone away
+DONE --> IDLE : away > 3 s /\nstop()
+' Explanations inside the boxes: PLAYING
+PLAYING : captions + animation\nfollow player.position()
+' LOST
+LOST : paused, position kept
+' HELD
+HELD : paused, ignores the marker
+' DONE
+DONE : "Narration finished.\nPress REPLAY, or look away and back."
+' The replay button works in every state
+note "REPLAY button, in any state:\nplay(current exhibit, or the nearest one in view, from 0 s)\n-> PLAYING" as N1
+@enduml

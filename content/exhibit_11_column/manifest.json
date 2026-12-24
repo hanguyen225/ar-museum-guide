@@ -1,0 +1,41 @@
+{
+  "marker_id": 11,
+  "title": "Stone Column",
+  "info": "Example exhibit B",
+  "model": "model.obj",
+  "up": "z",
+  "size_mm": 75,
+  "mount": "table",
+  "offset_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotate_deg": 0,
+  "spin_dps": 0,
+  "color": [
+    0.88,
+    0.84,
+    0.74
+  ],
+  "narration": "narration.m4a",
+  "narration_note": "PLACEHOLDER text-to-speech, replace with a real recording",
+  "cues": [
+    {
+      "t": 0.0,
+      "text": "This is a test narration for the stone column."
+    },
+    {
+      "t": 3.7,
+      "text": "A column has three parts: the base, the shaft, and the capital."
+    },
+    {
+      "t": 9.17,
+      "text": "The shaft carries the weight of the roof above it."
+    },
+    {
+      "t": 12.72,
+      "text": "Real recordings will replace this placeholder voice."
+    }
+  ]
+}

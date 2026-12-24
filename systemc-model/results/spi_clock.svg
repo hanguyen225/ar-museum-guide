@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="Segoe UI, Arial, sans-serif"><rect width="760" height="440" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Screen frame rate for each SPI clock</text>
+<text x="20.0" y="48.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">SystemC model, 0 markers, 320x240 at 16 bit per pixel</text>
+<line x1="64" x2="632" y1="378.0" y2="378.0" stroke="#e7e7e7"/>
+<text x="56.0" y="382.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="64" x2="632" y1="330.3" y2="330.3" stroke="#e7e7e7"/>
+<text x="56.0" y="334.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="64" x2="632" y1="282.7" y2="282.7" stroke="#e7e7e7"/>
+<text x="56.0" y="286.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<line x1="64" x2="632" y1="235.0" y2="235.0" stroke="#e7e7e7"/>
+<text x="56.0" y="239.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">30</text>
+<line x1="64" x2="632" y1="187.3" y2="187.3" stroke="#e7e7e7"/>
+<text x="56.0" y="191.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<line x1="64" x2="632" y1="139.7" y2="139.7" stroke="#e7e7e7"/>
+<text x="56.0" y="143.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="64" x2="632" y1="92.0" y2="92.0" stroke="#e7e7e7"/>
+<text x="56.0" y="96.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">60</text>
+<text x="20.0" y="78.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Frames per second on the screen</text>
+<text x="87.1" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">41.7</text>
+<text x="139.7" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="174.8" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">55.6</text>
+<text x="218.6" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">62.5</text>
+<text x="275.0" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">71.4</text>
+<text x="350.1" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">83.3</text>
+<text x="613.1" y="396.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">125</text>
+<text x="348.0" y="420.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">SPI clock (MHz)</text>
+<line x1="157.4" x2="157.4" y1="92" y2="378" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="151.4" y="352.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">real panel stays</text>
+<text x="151.4" y="367.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">white at 50 and below</text>
+<polyline fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" points="87.1,221.1 139.7,190.8 174.8,170.8 218.6,146.2 275.0,124.9 350.1,122.7 613.1,122.7"/>
+<circle cx="87.1" cy="221.1" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="139.7" cy="190.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="174.8" cy="170.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="218.6" cy="146.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="275.0" cy="124.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="350.1" cy="122.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="613.1" cy="122.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="625.1" y="120.7" font-size="12" fill="#191919" text-anchor="start" font-weight="600">60 fps camera</text>
+<text x="625.1" y="136.7" font-size="12" fill="#666666" text-anchor="start" font-weight="400">54 fps shown</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="87.1,235.0 139.7,235.0 174.8,235.0 218.6,235.0 275.0,235.0 350.1,235.0 613.1,235.0"/>
+<circle cx="87.1" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="139.7" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="174.8" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="218.6" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="275.0" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="350.1" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="613.1" cy="235.0" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="625.1" y="233.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">30 fps camera</text>
+<text x="625.1" y="249.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">30 fps shown</text>
+</svg>

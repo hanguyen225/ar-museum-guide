@@ -1,17 +1,40 @@
 %YAML:1.0
 ---
+# ----------------------------------------------------------------------------------------------------
+# FILE: calib/camera.yaml  -  THE CALIBRATION OF OUR CAMERA (made by calib/calibrate.py, read by calib/board.py)
+# The first two lines of this file must stay the first two lines, otherwise OpenCV cannot read it.
+# ----------------------------------------------------------------------------------------------------
+# Size of the pictures used for the calibration: width
 image_width: 640
+# height
 image_height: 480
+# Camera matrix K:   fx  0   cx      fx, fy = focal length in pixels
+#                    0   fy  cy      cx, cy = picture centre in pixels
+#                    0   0   1
 camera_matrix: !!opencv-matrix
+   # 3 rows
    rows: 3
+   # 3 columns
    cols: 3
+   # d = decimal numbers with double precision
    dt: d
-   data: [ 642.85714285714289, 0., 320., 0., 642.85714285714289, 240.,
-       0., 0., 1. ]
+   # the 9 numbers, row by row
+   data: [ 686.86850205817393, 0., 326.01042693623998, 0.,
+       688.89544238329381, 232.53094278092598, 0., 0., 1. ]
+# Distortion of the lens
 dist_coeffs: !!opencv-matrix
+   # 1 row
    rows: 1
+   # 5 columns
    cols: 5
+   # decimal numbers
    dt: d
-   data: [ 0., 0., 0., 0., 0. ]
-rms_px: -1.
-source: "datasheet estimate, not calibrated"
+   # k1, k2, p1, p2, k3 (k3 was fixed at 0)
+   data: [ 0.29592422852103772, -0.40404228213771459,
+       0.001105331780536572, -0.0020367772495158091, 0. ]
+# Average error of the calibration in pixels
+rms_px: 0.85123251472389749
+# Gap / marker size of the calibration sheet, found by the program
+sep_ratio: 0.26600000000000001
+# Number of pictures used
+views: 25

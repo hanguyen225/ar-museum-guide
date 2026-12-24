@@ -1,0 +1,35 @@
+%YAML:1.0
+---
+# ----------------------------------------------------------------------------------------------------
+# FILE: calib/camera_before_calib.yaml  -  the values used before we calibrated the camera (kept for comparison)
+# The first two lines of this file must stay the first two lines, otherwise OpenCV cannot read it.
+# ----------------------------------------------------------------------------------------------------
+# Picture size: width
+image_width: 640
+# height
+image_height: 480
+# Camera matrix: focal lengths fx, fy and picture centre cx, cy (see camera.yaml)
+camera_matrix: !!opencv-matrix
+   # 3 rows
+   rows: 3
+   # 3 columns
+   cols: 3
+   # decimal numbers
+   dt: d
+   # the 9 numbers, row by row: fx = fy = 642.86, centre exactly in the middle (320, 240)
+   data: [ 642.85714285714289, 0., 320., 0., 642.85714285714289, 240.,
+       0., 0., 1. ]
+# Distortion of the lens
+dist_coeffs: !!opencv-matrix
+   # 1 row
+   rows: 1
+   # 5 columns
+   cols: 5
+   # decimal numbers
+   dt: d
+   # all 0 = "the lens is perfect"
+   data: [ 0., 0., 0., 0., 0. ]
+# -1 = there was no calibration, so there is no error value
+rms_px: -1.
+# Where the numbers come from
+source: "datasheet estimate, not calibrated"
